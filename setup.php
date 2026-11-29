@@ -39,15 +39,22 @@ $total = $countRes ? (int)$countRes->fetch_assoc()['total'] : 0;
 if ($total === 0) {
     echo "Importing initial 44 members...<br>";
     if (file_exists('hro_db.sql')) {
-        $sqlDump = file_get_contents('hro_db.sql');
-        // Execute multi-query
-        if ($conn->multi_query($sqlDump)) {
-            do {
-                if ($res = $conn->store_result()) $res->free();
-            } while ($conn->more_results() && $conn->next_result());
-            echo "<strong style='color:green;'>✓ Successfully imported all members from hro_db.sql!</strong><br>";
-        } else {
-            echo "Error running dump: " . $conn->error . "<br>";
+        $lines = file('hro_db.sql');
+        $inserted = false;
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+            if (strpos($trimmed, 'INSERT INTO `members`') === 0) {
+                if ($conn->query($trimmed) === TRUE) {
+                    echo "<strong style='color:green;'>✓ Successfully imported all 44 members from hro_db.sql!</strong><br>";
+                    $inserted = true;
+                } else {
+                    echo "<span style='color:red;'>Error executing INSERT: " . $conn->error . "</span><br>";
+                }
+                break;
+            }
+        }
+        if (!$inserted) {
+            echo "Could not find INSERT statement in hro_db.sql.<br>";
         }
     }
 } else {
