@@ -1,0 +1,20 @@
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Temporary scratch scripts
+crop_helper.php
+crop_back.php
+check_dim.php
+check_afzal.php
+update_schema.php
+update_data.php
+migrate_db.php
+
+# PHP logs
+*.log
+error_log
+php_errors.log
