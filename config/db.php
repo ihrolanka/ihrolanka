@@ -3,8 +3,10 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// Disable strict exception throwing so we can handle errors gracefully
-mysqli_report(MYSQLI_REPORT_OFF);
+// Disable strict exception throwing if available
+if (function_exists('mysqli_report')) {
+    mysqli_report(MYSQLI_REPORT_OFF);
+}
 
 // Support Railway native MySQL variables, standard cloud variables, or local XAMPP
 $databaseUrl = getenv('MYSQL_URL') ?: (getenv('DATABASE_URL') ?: getenv('MYSQL_PRIVATE_URL'));
@@ -35,7 +37,12 @@ if ($databaseUrl) {
 
 // Suppress uncaught exception and attempt connection
 try {
-    $conn = @new mysqli($servername, $username, $password, $dbname, $port);
+    if (class_exists('mysqli')) {
+        $conn = @new mysqli($servername, $username, $password, $dbname, $port);
+    } else {
+        $conn = null;
+        $dbError = "PHP mysqli extension is not enabled in this server environment.";
+    }
 } catch (Throwable $e) {
     $conn = null;
     $dbError = $e->getMessage();
