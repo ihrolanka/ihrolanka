@@ -3,10 +3,12 @@ include_once 'config/db.php';
 
 // Quick stats query
 $memberCount = 44;
-$res = $conn->query("SELECT COUNT(*) as total FROM members");
-if ($res) {
-    $row = $res->fetch_assoc();
-    $memberCount = max((int)$row['total'], 44);
+if ($conn) {
+    $res = $conn->query("SELECT COUNT(*) as total FROM members");
+    if ($res) {
+        $row = $res->fetch_assoc();
+        $memberCount = max((int)$row['total'], 44);
+    }
 }
 ?>
 <!DOCTYPE html>
