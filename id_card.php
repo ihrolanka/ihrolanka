@@ -1,4 +1,6 @@
 <?php
+require_once 'auth.php';
+check_admin_auth();
 include_once 'config/db.php';
 
 $member = null;
@@ -491,6 +493,50 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
             font-size: 0.88rem;
         }
 
+        /* MOBILE APP STYLES */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px 6px;
+            }
+            .container {
+                padding: 0;
+            }
+            .top-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+                padding: 16px;
+                border-radius: 18px;
+            }
+            .toolbar-title h1 {
+                font-size: 1.15rem;
+            }
+            .toolbar-title p {
+                font-size: 0.8rem;
+            }
+            .top-toolbar .btn-group {
+                flex-direction: column;
+                width: 100%;
+                gap: 8px;
+            }
+            .top-toolbar .btn-group .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 10px;
+                font-size: 0.85rem;
+            }
+            .cards-preview-wrap {
+                gap: 25px;
+                padding: 0;
+            }
+            .card-wrapper-mobile {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 12px;
+            }
+        }
+
         /* PRINT STYLES */
         @media print {
             body {
@@ -540,6 +586,9 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
             <a href="dashboard.php" class="btn btn-secondary">
                 <i class='bx bx-arrow-back'></i> Dashboard
             </a>
+            <a href="logout.php" class="btn btn-secondary" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5;">
+                <i class='bx bx-log-out'></i> Logout
+            </a>
         </div>
     </div>
 
@@ -549,7 +598,7 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
     <div class="cards-preview-wrap">
 
         <!-- 1. CANVA TEMPLATE FRONT ID CARD -->
-        <div>
+        <div class="card-wrapper-mobile">
             <div class="card-block-title">
                 <i class='bx bx-id-card'></i> Official Front ID Card (Canva Template)
             </div>
@@ -615,7 +664,7 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
         </div>
 
         <!-- 2. CANVA BACK ID CARD -->
-        <div>
+        <div class="card-wrapper-mobile">
             <div class="card-block-title">
                 <i class='bx bx-id-card'></i> Official Back ID Card (General for all members)
             </div>

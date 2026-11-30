@@ -360,20 +360,31 @@ if ($member && stripos($member['status'], 'Director') !== false) {
             margin-top: 18px;
         }
 
-        @media (max-width: 520px) {
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 6px;
+            }
+            .cert-card {
+                padding: 22px 14px;
+                border-radius: 20px;
+            }
             .member-hero {
                 flex-direction: column;
                 text-align: center;
+                gap: 14px;
+            }
+            .avatar-frame {
+                margin: 0 auto;
+                width: 110px;
+                height: 135px;
             }
             .detail-row {
                 flex-direction: column;
                 gap: 4px;
+                padding: 8px 0;
             }
             .detail-value {
                 text-align: left;
-            }
-            .action-bar {
-                flex-direction: column;
             }
         }
     </style>

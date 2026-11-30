@@ -579,21 +579,222 @@ if ($conn) {
             font-size: 0.8rem;
         }
 
+        /* Mobile Navigation Toggle Button */
+        .mobile-toggle-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 1.6rem;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .mobile-toggle-btn:active {
+            transform: scale(0.92);
+            background: rgba(249, 115, 22, 0.2);
+        }
+
+        /* Mobile Bottom App Bar */
+        .mobile-bottom-nav {
+            display: none;
+        }
+
         @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.1rem;
+            body {
+                padding-bottom: 74px;
+            }
+            .mobile-bottom-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 64px;
+                background: rgba(9, 14, 23, 0.95);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                z-index: 1000;
+                align-items: center;
+                justify-content: space-around;
+                box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.6);
+            }
+            .mobile-bottom-nav a {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                color: #94a3b8;
+                text-decoration: none;
+                font-size: 0.68rem;
+                font-weight: 600;
+                gap: 4px;
+                flex: 1;
+                height: 100%;
+                transition: color 0.15s, transform 0.15s;
+            }
+            .mobile-bottom-nav a i {
+                font-size: 1.4rem;
+            }
+            .mobile-bottom-nav a:active, .mobile-bottom-nav a.active {
+                color: var(--primary);
+                transform: scale(1.08);
+            }
+            .top-bar {
+                padding: 6px 4%;
+                font-size: 0.74rem;
+            }
+            .top-bar-right {
+                display: none;
+            }
+            .top-bar-left {
+                gap: 10px;
+                justify-content: space-between;
+                width: 100%;
+            }
+            .top-bar-left span:nth-child(3) {
+                display: none;
             }
             .navbar {
-                flex-direction: column;
-                gap: 15px;
+                padding: 12px 4%;
+                justify-content: space-between;
+                position: relative;
+            }
+            .brand-logo {
+                width: 40px;
+                height: 40px;
+            }
+            .brand-text h1 {
+                font-size: 1.05rem;
+            }
+            .brand-text p {
+                font-size: 0.65rem;
+            }
+            .mobile-toggle-btn {
+                display: flex;
             }
             .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(9, 14, 23, 0.98);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                padding: 15px 4%;
+                gap: 8px;
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
             }
-            .id-showcase-card {
-                padding: 30px 20px;
+            .nav-links.show {
+                display: flex;
+            }
+            .nav-links li a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 12px 14px;
+                background: rgba(255, 255, 255, 0.04);
+                border-radius: 10px;
+                font-size: 0.95rem;
+            }
+            .hero-section {
+                padding: 40px 4% 30px;
+            }
+            .hero-badge {
+                font-size: 0.74rem;
+                padding: 5px 12px;
+            }
+            .hero-title {
+                font-size: 1.65rem;
+                line-height: 1.25;
+            }
+            .hero-trilingual {
+                font-size: 0.8rem;
+                line-height: 1.4;
+            }
+            .hero-motto {
+                font-size: 0.9rem;
+                padding: 5px 12px;
+                margin-bottom: 25px;
+            }
+            .verify-widget-container {
+                padding: 20px 14px;
+                border-radius: 18px;
+            }
+            .widget-header h3 {
+                font-size: 1.1rem;
+            }
+            .search-input-wrap {
+                flex-direction: column;
+                background: transparent;
+                border: none;
+                padding: 0;
+                gap: 10px;
+            }
+            .search-input-wrap input {
+                background: rgba(15, 23, 42, 0.9);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 14px 14px 14px 42px;
+                width: 100%;
+                font-size: 0.95rem;
+            }
+            .search-input-wrap .search-icon-inside {
+                top: 15px;
+                left: 14px;
+            }
+            .search-input-wrap .btn-primary {
+                width: 100%;
+                padding: 13px;
+                border-radius: 12px;
+                font-size: 0.95rem;
+                justify-content: center;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 16px 12px;
+                margin: 25px 4%;
+                border-radius: 18px;
+            }
+            .stat-item h3 {
+                font-size: 1.75rem;
+            }
+            .stat-item p {
+                font-size: 0.72rem;
+            }
+            .pillars-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .pillar-card {
+                padding: 24px 20px;
+                border-radius: 18px;
+            }
+            .about-wrapper, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .contact-form-card, .contact-info-card {
+                padding: 24px 16px;
+                border-radius: 18px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
             }
         }
     </style>
@@ -631,14 +832,9 @@ if ($conn) {
             <li><a href="#contact"><i class='bx bx-envelope'></i> Contact</a></li>
         </ul>
 
-        <div class="nav-actions">
-            <a href="dashboard.php" class="btn btn-outline" title="Access Admin Dashboard">
-                <i class='bx bx-grid-alt'></i> Admin Dashboard
-            </a>
-            <a href="id_card.php" class="btn btn-primary" title="Access ID Generator">
-                <i class='bx bx-id-card'></i> ID Generator
-            </a>
-        </div>
+        <button class="mobile-toggle-btn" id="mobileToggleBtn" aria-label="Toggle Menu">
+            <i class='bx bx-menu'></i>
+        </button>
     </nav>
 
     <!-- 3. Hero Section -->
@@ -893,9 +1089,10 @@ if ($conn) {
             <div style="display: flex; gap: 16px; flex-wrap: wrap;">
                 <a href="#home" style="color: var(--text-muted); text-decoration: none;">Home</a>
                 <a href="#verifySection" style="color: var(--text-muted); text-decoration: none;">Verify Member</a>
-                <a href="id_card.php" style="color: var(--text-muted); text-decoration: none;">ID Generator</a>
-                <a href="dashboard.php" style="color: var(--text-muted); text-decoration: none;">Admin Dashboard</a>
+                <a href="#pillars" style="color: var(--text-muted); text-decoration: none;">Mission</a>
+                <a href="#about" style="color: var(--text-muted); text-decoration: none;">About</a>
                 <a href="#contact" style="color: var(--text-muted); text-decoration: none;">Contact Us</a>
+                <a href="login.php" style="color: var(--text-muted); text-decoration: none; opacity: 0.5; display: inline-flex; align-items: center; gap: 4px;"><i class='bx bxs-lock-alt'></i> Staff Portal</a>
             </div>
         </div>
         <div class="footer-copy">
@@ -903,8 +1100,50 @@ if ($conn) {
         </div>
     </footer>
 
-    <!-- Instant Search Script -->
+    <!-- Mobile App Bottom Navigation Bar -->
+    <div class="mobile-bottom-nav">
+        <a href="#home" class="active">
+            <i class='bx bx-home'></i>
+            <span>Home</span>
+        </a>
+        <a href="#verifySection">
+            <i class='bx bx-check-shield'></i>
+            <span>Verify</span>
+        </a>
+        <a href="#pillars">
+            <i class='bx bx-compass'></i>
+            <span>Mission</span>
+        </a>
+        <a href="#about">
+            <i class='bx bx-info-circle'></i>
+            <span>About</span>
+        </a>
+        <a href="#contact">
+            <i class='bx bx-phone'></i>
+            <span>Contact</span>
+        </a>
+    </div>
+
+    <!-- Instant Search & Mobile Nav Script -->
     <script>
+        // Mobile Navigation Toggle
+        const mobileToggleBtn = document.getElementById('mobileToggleBtn');
+        const navLinks = document.querySelector('.nav-links');
+        if (mobileToggleBtn && navLinks) {
+            mobileToggleBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('show');
+                const isOpen = navLinks.classList.contains('show');
+                mobileToggleBtn.innerHTML = isOpen ? "<i class='bx bx-x'></i>" : "<i class='bx bx-menu'></i>";
+            });
+
+            // Close menu on link click
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('show');
+                    mobileToggleBtn.innerHTML = "<i class='bx bx-menu'></i>";
+                });
+            });
+        }
         const widgetSearchInput = document.getElementById('widgetSearchInput');
         const widgetSearchBtn = document.getElementById('widgetSearchBtn');
         const widgetResultBox = document.getElementById('widgetResultBox');

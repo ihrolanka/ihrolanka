@@ -1,3 +1,7 @@
+<?php
+require_once 'auth.php';
+check_admin_auth();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,6 +121,12 @@
                     <a href="verify.php" target="_blank">
                         <i class='bx bx-check-shield'></i>
                         <span class="links_name">Online Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="logout.php" title="Sign Out">
+                        <i class='bx bx-log-out' style="color: #ef4444;"></i>
+                        <span class="links_name">Logout</span>
                     </a>
                 </li>
             </ul>
