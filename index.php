@@ -657,18 +657,6 @@ if ($conn) {
             "Respect Rights Womb To Tomb"
         </div>
 
-        <div class="hero-cta">
-            <a href="#verifySection" class="btn btn-primary">
-                <i class='bx bx-search-alt-2'></i> Verify an Official / Member
-            </a>
-            <a href="dashboard.php" class="btn btn-outline">
-                <i class='bx bx-user-check'></i> Member Registry (<?php echo $memberCount; ?> Active)
-            </a>
-            <a href="id_card.php" class="btn btn-outline">
-                <i class='bx bx-id-card'></i> Official ID Cards
-            </a>
-        </div>
-
         <!-- 4. Live Verification Widget -->
         <div class="verify-widget-container" id="verifySection">
             <div class="widget-header">
