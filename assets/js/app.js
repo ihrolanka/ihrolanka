@@ -283,6 +283,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 showToast(result.message, 'success');
                 closeModal();
                 loadMembers();
+                if (!isEdit && result.id) {
+                    // Automatically pop up the unique QR Code for the newly created member!
+                    setTimeout(() => {
+                        openQrModal(result.id, data.full_name, data.status, data.ref_no);
+                    }, 400);
+                }
             } else {
                 showToast(result.message || 'Error saving data', 'error');
             }
@@ -450,7 +456,8 @@ document.addEventListener('DOMContentLoaded', () => {
         qrModalDesig.innerText = `${desig} • Ref: ${ref}`;
         
         modalQrCodeContainer.innerHTML = '';
-        const verifyUrl = `${window.location.origin}/hro/verify.php?id=${id}`;
+        const basePath = window.location.pathname.includes('/hro/') ? '/hro/' : '/';
+        const verifyUrl = `${window.location.origin}${basePath}verify.php?id=${id}`;
         
         new QRCode(modalQrCodeContainer, {
             text: verifyUrl,

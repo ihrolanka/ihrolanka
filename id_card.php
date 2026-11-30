@@ -39,7 +39,8 @@ $backTemplateVersion = file_exists($backTemplatePath) ? filemtime($backTemplateP
 // Generate full verification URL for QR code
 $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
 $host = $_SERVER['HTTP_HOST'];
-$verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'] : 1);
+$basePath = (strpos($_SERVER['REQUEST_URI'] ?? '', '/hro/') !== false) ? '/hro/' : '/';
+$verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $member['id'] : 1);
 ?>
 <!DOCTYPE html>
 <html lang="en">
