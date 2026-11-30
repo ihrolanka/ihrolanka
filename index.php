@@ -941,12 +941,9 @@ if ($conn) {
                                         <div style="font-size: 0.75rem; color: var(--text-muted); font-family: monospace;">Ref: ${m.ref_no || '-'} | NIC: ${m.nic_no || '-'}</div>
                                     </div>
                                 </div>
-                                <div style="display: flex; gap: 8px;">
-                                    <a href="verify.php?id=${m.id}" target="_blank" class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem;">
+                                <div>
+                                    <a href="verify.php?id=${m.id}" target="_blank" class="btn btn-primary" style="padding: 7px 16px; font-size: 0.85rem;">
                                         <i class='bx bxs-check-shield'></i> View Profile
-                                    </a>
-                                    <a href="id_card.php?id=${m.id}" target="_blank" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;">
-                                        <i class='bx bx-id-card'></i> ID Card
                                     </a>
                                 </div>
                             </div>`;
