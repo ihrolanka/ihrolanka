@@ -31,6 +31,9 @@ $hasUploadedBack = !empty($member['id_card_back']) && file_exists($member['id_ca
 $frontTemplatePath = 'assets/images/canva_front_template.jpg';
 $templateVersion = file_exists($frontTemplatePath) ? filemtime($frontTemplatePath) : time();
 
+$backTemplatePath = 'assets/images/canva_back_template.jpg';
+$backTemplateVersion = file_exists($backTemplatePath) ? filemtime($backTemplatePath) : time();
+
 // Generate full verification URL for QR code
 $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
 $host = $_SERVER['HTTP_HOST'];
@@ -53,9 +56,9 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
     <script src="assets/js/html2canvas.min.js"></script>
     <style>
         :root {
-            /* Exact Canva proportions (859 x 543) scaled cleanly to 720px width */
+            /* High-definition Canva proportions (6413 x 4094) scaled to 720px width */
             --card-w: 720px;
-            --card-h: 455px;
+            --card-h: 460px;
             --primary-orange: #f27221;
         }
         * {
@@ -614,60 +617,15 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
         <!-- 2. CANVA BACK ID CARD -->
         <div>
             <div class="card-block-title">
-                <i class='bx bx-id-card'></i> Official Back ID Card
+                <i class='bx bx-id-card'></i> Official Back ID Card (General for all members)
             </div>
             
-            <div class="canva-back-card" id="backCanvaCard">
-                <div class="back-strip">
-                    <div class="back-strip-text">
-                        HUMAN RIGHTS ORGANIZATION LANKA INTERNATIONAL HUMAN RIGHTS ORGANIZATION
-                    </div>
-                </div>
-
-                <div class="back-card-content">
-                    <div>
-                        <div class="back-rule-top">
-                            This card should be worn at all times when on duty. It is the property of<br>
-                            <strong>HUMAN RIGHTS ORGANIZATION LANKA</strong>
-                        </div>
-                        <div class="back-rule-withdraw">
-                            This card could be withdrawn by the management.
-                        </div>
-
-                        <div class="back-mid-row">
-                            <div class="back-dates">
-                                <div><strong>Date of Issue :</strong> <?php echo !empty($member['ic_issue_date']) ? date('d M Y', strtotime($member['ic_issue_date'])) : '30 Nov 2025'; ?></div>
-                                <div><strong>Date of Expiry :</strong> <?php echo !empty($member['ic_exp_date']) ? date('d M Y', strtotime($member['ic_exp_date'])) : '30 Nov 2026'; ?></div>
-                            </div>
-                            <div class="back-sig-col">
-                                <?php if (file_exists('assets/images/signature.png')): ?>
-                                    <img src="assets/images/signature.png" class="back-sig-img" alt="Signature">
-                                <?php endif; ?>
-                                <div class="back-sig-name">Ven. Mathurata Dhamalankara</div>
-                                <div class="back-sig-title">Chief Administration Director HROL</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="back-footer-return">
-                            If found, Please return to,<br>
-                            <span class="org-title">HUMAN RIGHTS ORGANIZATION LANKA</span><br>
-                            <strong>Head Office:</strong> No. 741/B, Lankaramaya, Sirimawo Bandaranayaka Mw., Grandpass, Colombo-14, Sri Lanka.<br>
-                            <strong>Phone :</strong> +94 712 001527 | 112 321 425 &nbsp;&nbsp; <strong>Hotline:</strong> +94 70 234 0424<br>
-                            <strong>Mail :</strong> hrolankaorganization@gmail.com
-                        </div>
-
-                        <div class="back-barcode-wrap">
-                            <div class="back-barcode-lines"></div>
-                            <span class="back-reg-text">Regd. No. G A 00263759</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="canva-back-card" id="backCanvaCard" style="width: var(--card-w); height: var(--card-h); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6); position: relative; border: 1px solid rgba(0, 0, 0, 0.15); background-color: #ffffff;">
+                <img src="assets/images/canva_back_template.jpg?v=<?php echo $backTemplateVersion; ?>" style="width: 100%; height: 100%; object-fit: fill; display: block;" alt="Official Back ID Card Template">
             </div>
 
             <div style="margin-top: 12px; display: flex; gap: 10px;">
-                <button onclick="downloadCard('backCanvaCard', 'ID_Back_<?php echo htmlspecialchars($member['ref_no']); ?>.png')" class="btn btn-secondary">
+                <button onclick="downloadCard('backCanvaCard', 'ID_Back_<?php echo htmlspecialchars($member['ref_no'] ?? 'HROL'); ?>.png')" class="btn btn-secondary">
                     <i class='bx bx-download'></i> Download Back Card (PNG)
                 </button>
             </div>
@@ -715,7 +673,7 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
                     <label><i class='bx bx-image-add'></i> 2. Back Blank Template (Optional)</label>
                     <input type="file" id="backTemplateInput" accept="image/*" class="file-custom-input">
                     <div class="template-preview-frame" style="height: 100px;">
-                        <img id="backTemplatePreview" src="assets/images/canva_back_template.jpg" onerror="this.style.display='none'; document.getElementById('backPlaceholder').style.display='block';" alt="Back Template Preview">
+                        <img id="backTemplatePreview" src="assets/images/canva_back_template.jpg?v=<?php echo $backTemplateVersion; ?>" onerror="this.style.display='none'; document.getElementById('backPlaceholder').style.display='block';" alt="Back Template Preview">
                         <span id="backPlaceholder" style="display: none; color: #64748b; font-size: 0.8rem;">No custom back template uploaded</span>
                     </div>
                 </div>
