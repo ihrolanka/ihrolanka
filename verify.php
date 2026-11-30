@@ -540,25 +540,9 @@ if ($member && stripos($member['status'], 'Director') !== false) {
                     <i class='bx bx-id-card'></i> Official Identification Card
                 </div>
                 <div style="background: rgba(15, 23, 42, 0.6); padding: 14px; border-radius: 14px; border: 1px solid var(--border-glass); margin-bottom: 25px; text-align: center;">
-                    <img src="<?php echo htmlspecialchars($member['ic_image']); ?>" alt="Official ID Card" style="max-width: 100%; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: block; margin: 0 auto 12px; border: 1px solid rgba(249,115,22,0.3);">
-                    <a href="id_card.php?id=<?php echo $member['id']; ?>" class="btn-act btn-primary" style="display: inline-flex; font-size: 0.85rem; padding: 8px 16px;">
-                        <i class='bx bx-id-card'></i> Open in ID Card Section & Print
-                    </a>
+                    <img src="<?php echo htmlspecialchars($member['ic_image']); ?>" alt="Official ID Card" style="max-width: 100%; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: block; margin: 0 auto; border: 1px solid rgba(249,115,22,0.3);">
                 </div>
                 <?php endif; ?>
-
-                <!-- Actions -->
-                <div class="action-bar">
-                    <a href="id_card.php?id=<?php echo $member['id']; ?>" class="btn-act btn-primary">
-                        <i class='bx bx-id-card'></i> View Official ID Card
-                    </a>
-                    <button onclick="window.print()" class="btn-act btn-outline">
-                        <i class='bx bx-printer'></i> Print Profile
-                    </button>
-                    <a href="dashboard.php" class="btn-act btn-outline">
-                        <i class='bx bx-grid-alt'></i> Admin Dashboard
-                    </a>
-                </div>
 
             <?php else: ?>
                 <div style="text-align: center; padding: 40px 10px;">
@@ -567,7 +551,7 @@ if ($member && stripos($member['status'], 'Director') !== false) {
                     <p style="color: var(--text-muted); margin-bottom: 20px;">
                         The requested verification record could not be found. Please verify the Reference Number or QR Code.
                     </p>
-                    <a href="dashboard.php" class="btn-act btn-primary" style="display: inline-flex;">Back to Dashboard</a>
+                    <a href="index.php" class="btn-act btn-primary" style="display: inline-flex;">Go to Official Homepage</a>
                 </div>
             <?php endif; ?>
 
