@@ -627,7 +627,6 @@ if ($conn) {
             <li><a href="#home"><i class='bx bx-home'></i> Home</a></li>
             <li><a href="#verifySection"><i class='bx bx-check-shield'></i> Verify Member</a></li>
             <li><a href="#pillars"><i class='bx bx-compass'></i> Mission</a></li>
-            <li><a href="#idCards"><i class='bx bx-id-card'></i> ID Card System</a></li>
             <li><a href="#about"><i class='bx bx-info-circle'></i> About</a></li>
             <li><a href="#contact"><i class='bx bx-envelope'></i> Contact</a></li>
         </ul>
@@ -743,7 +742,8 @@ if ($conn) {
         </div>
     </section>
 
-    <!-- 7. ID Card System Showcase -->
+    <!-- 7. ID Card System Showcase (Hidden) -->
+    <!--
     <section class="id-showcase-section" id="idCards">
         <div class="id-showcase-card">
             <div class="id-showcase-text">
@@ -766,6 +766,7 @@ if ($conn) {
             </div>
         </div>
     </section>
+    -->
 
     <!-- 8. About & Leadership -->
     <section class="about-section" id="about">
