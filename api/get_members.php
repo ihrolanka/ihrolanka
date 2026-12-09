@@ -21,6 +21,8 @@ if ($search !== '') {
                 WHEN status LIKE '%$search%' THEN 'Status / Position'
                 WHEN introducer LIKE '%$search%' THEN 'Introducer'
                 WHEN vip_pass LIKE '%$search%' THEN 'VIP Pass'
+                WHEN driving_licence_no LIKE '%$search%' THEN 'Driving Licence'
+                WHEN vehicle_no LIKE '%$search%' THEN 'Vehicle Number'
                 ELSE 'Other'
             END AS match_category 
             FROM members";
@@ -32,7 +34,9 @@ if ($search !== '') {
                   OR address LIKE '%$search%'
                   OR status LIKE '%$search%'
                   OR introducer LIKE '%$search%'
-                  OR vip_pass LIKE '%$search%'";
+                  OR vip_pass LIKE '%$search%'
+                  OR driving_licence_no LIKE '%$search%'
+                  OR vehicle_no LIKE '%$search%'";
     $sql .= $where;
     $countSql .= $where;
     

@@ -106,7 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td style="font-family: monospace; color: #38bdf8; font-weight: 600;">${member.ref_no || '-'}</td>
                 <td style="font-weight: 600; color: #fff;">
                     ${member.full_name}
-                    ${member.vip_pass ? `<span class="badge" style="margin-left: 6px;">${member.vip_pass}</span>` : ''}
+                    ${member.vip_pass ? `<span class="badge" style="margin-left: 6px;">${escapeHtml(member.vip_pass)}</span>` : ''}
+                    ${member.vehicle_no ? `<span class="badge" style="margin-left: 4px; background: rgba(249,115,22,0.2); color: #fb923c; border: 1px solid rgba(249,115,22,0.4);">${escapeHtml(member.vehicle_no)}</span>` : ''}
                 </td>
                 <td>${member.nic_no || '-'}</td>
                 <td style="color: var(--primary); font-weight: 500;">${member.status || '-'}</td>

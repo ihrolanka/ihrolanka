@@ -17,6 +17,8 @@ if(!empty($data->id) && !empty($data->full_name)) {
     $ic_issue_date = isset($data->ic_issue_date) && !empty($data->ic_issue_date) ? "'" . $conn->real_escape_string($data->ic_issue_date) . "'" : "NULL";
     $ic_exp_date = isset($data->ic_exp_date) && !empty($data->ic_exp_date) ? "'" . $conn->real_escape_string($data->ic_exp_date) . "'" : "NULL";
     $vip_pass = isset($data->vip_pass) ? $conn->real_escape_string($data->vip_pass) : '';
+    $driving_licence_no = isset($data->driving_licence_no) ? $conn->real_escape_string($data->driving_licence_no) : '';
+    $vehicle_no = isset($data->vehicle_no) ? $conn->real_escape_string($data->vehicle_no) : '';
 
     $photo_clause = isset($data->photo) ? ", photo = '" . $conn->real_escape_string($data->photo) . "'" : "";
     $ic_image_clause = isset($data->ic_image) ? ", ic_image = '" . $conn->real_escape_string($data->ic_image) . "'" : "";
@@ -32,7 +34,9 @@ if(!empty($data->id) && !empty($data->full_name)) {
                 introducer = '$introducer', 
                 ic_issue_date = $ic_issue_date, 
                 ic_exp_date = $ic_exp_date, 
-                vip_pass = '$vip_pass'
+                vip_pass = '$vip_pass',
+                driving_licence_no = '$driving_licence_no',
+                vehicle_no = '$vehicle_no'
                 $photo_clause
                 $ic_image_clause
             WHERE id = $id";

@@ -493,6 +493,41 @@ if ($member && stripos($member['status'], 'Director') !== false) {
                     <?php endif; ?>
                 </div>
 
+                <?php
+                    $vipPassVal = trim($member['vip_pass'] ?? '');
+                    $hasVipPass = !empty($vipPassVal) && stripos($vipPassVal, 'no') !== 0 && stripos($vipPassVal, 'not') !== 0;
+                    if ($hasVipPass):
+                ?>
+                <!-- VIP Pass & Vehicle Authorization -->
+                <div class="section-title">
+                    <i class='bx bxs-car'></i> VIP Pass &amp; Vehicle Authorization
+                </div>
+                <div class="detail-grid" style="border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.06);">
+                    <div class="detail-row">
+                        <span class="detail-label">VIP Pass Status</span>
+                        <span class="detail-value" style="color: #10b981; font-weight: 800;">
+                            <i class='bx bxs-badge-check'></i> <?php echo htmlspecialchars(strtoupper($vipPassVal)); ?>
+                        </span>
+                    </div>
+                    <?php if (!empty($member['driving_licence_no'])): ?>
+                    <div class="detail-row">
+                        <span class="detail-label">Driving Licence No</span>
+                        <span class="detail-value" style="color: #38bdf8; font-family: monospace; font-weight: 700;">
+                            <?php echo htmlspecialchars($member['driving_licence_no']); ?>
+                        </span>
+                    </div>
+                    <?php endif; ?>
+                    <?php if (!empty($member['vehicle_no'])): ?>
+                    <div class="detail-row">
+                        <span class="detail-label">Vehicle Number</span>
+                        <span class="detail-value" style="color: #f97316; font-family: monospace; font-weight: 800;">
+                            <?php echo htmlspecialchars($member['vehicle_no']); ?>
+                        </span>
+                    </div>
+                    <?php endif; ?>
+                </div>
+                <?php endif; ?>
+
                 <!-- Organization Particulars -->
                 <div class="section-title">
                     <i class='bx bx-buildings'></i> Organization Details

@@ -19,6 +19,8 @@ $sql = "CREATE TABLE IF NOT EXISTS `members` (
   `ic_issue_date` date DEFAULT NULL,
   `ic_exp_date` date DEFAULT NULL,
   `vip_pass` varchar(50) DEFAULT NULL,
+  `driving_licence_no` varchar(50) DEFAULT NULL,
+  `vehicle_no` varchar(50) DEFAULT NULL,
   `photo` varchar(255) DEFAULT NULL,
   `ic_image` varchar(255) DEFAULT NULL,
   `id_card_back` varchar(255) DEFAULT NULL,
@@ -28,6 +30,17 @@ $sql = "CREATE TABLE IF NOT EXISTS `members` (
 
 if ($conn->query($sql) === TRUE) {
     echo "✓ Table 'members' created/verified successfully.<br>";
+    // Ensure VIP pass driving licence & vehicle number columns exist on existing tables
+    $colCheck1 = $conn->query("SHOW COLUMNS FROM `members` LIKE 'driving_licence_no'");
+    if ($colCheck1 && $colCheck1->num_rows === 0) {
+        $conn->query("ALTER TABLE `members` ADD COLUMN `driving_licence_no` varchar(50) DEFAULT NULL AFTER `vip_pass`");
+        echo "✓ Added column 'driving_licence_no'.<br>";
+    }
+    $colCheck2 = $conn->query("SHOW COLUMNS FROM `members` LIKE 'vehicle_no'");
+    if ($colCheck2 && $colCheck2->num_rows === 0) {
+        $conn->query("ALTER TABLE `members` ADD COLUMN `vehicle_no` varchar(50) DEFAULT NULL AFTER `driving_licence_no`");
+        echo "✓ Added column 'vehicle_no'.<br>";
+    }
 } else {
     die("Error creating table: " . $conn->error);
 }

@@ -234,9 +234,28 @@ check_admin_auth();
                         <label for="ic_exp_date">IC Expiry Date</label>
                         <input type="date" id="ic_exp_date" name="ic_exp_date">
                     </div>
-                    <div class="form-group">
-                        <label for="vip_pass">VIP Pass</label>
-                        <input type="text" id="vip_pass" name="vip_pass" placeholder="e.g. ISSUED">
+                    <div class="form-group full-width" style="background: rgba(249, 115, 22, 0.07); border: 1px solid rgba(249, 115, 22, 0.3); border-radius: 12px; padding: 14px; margin-top: 4px;">
+                        <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                            <i class='bx bxs-car'></i> VIP Pass &amp; Vehicle Authorization Box
+                        </div>
+                        <div class="form-grid" style="gap: 12px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="vip_pass">VIP Pass Status</label>
+                                <input type="text" id="vip_pass" name="vip_pass" list="vipPassOptions" placeholder="e.g. Issued">
+                                <datalist id="vipPassOptions">
+                                    <option value="Issued">
+                                    <option value="Not Issued">
+                                </datalist>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="driving_licence_no">Driving Licence No</label>
+                                <input type="text" id="driving_licence_no" name="driving_licence_no" placeholder="e.g. A008085700">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label for="vehicle_no">Vehicle Number</label>
+                                <input type="text" id="vehicle_no" name="vehicle_no" placeholder="e.g. CBR 5096">
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
