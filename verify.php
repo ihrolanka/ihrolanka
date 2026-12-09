@@ -360,20 +360,31 @@ if ($member && stripos($member['status'], 'Director') !== false) {
             margin-top: 18px;
         }
 
-        @media (max-width: 520px) {
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 6px;
+            }
+            .cert-card {
+                padding: 22px 14px;
+                border-radius: 20px;
+            }
             .member-hero {
                 flex-direction: column;
                 text-align: center;
+                gap: 14px;
+            }
+            .avatar-frame {
+                margin: 0 auto;
+                width: 110px;
+                height: 135px;
             }
             .detail-row {
                 flex-direction: column;
                 gap: 4px;
+                padding: 8px 0;
             }
             .detail-value {
                 text-align: left;
-            }
-            .action-bar {
-                flex-direction: column;
             }
         }
     </style>
@@ -482,6 +493,41 @@ if ($member && stripos($member['status'], 'Director') !== false) {
                     <?php endif; ?>
                 </div>
 
+                <?php
+                    $vipPassVal = trim($member['vip_pass'] ?? '');
+                    $hasVipPass = !empty($vipPassVal) && stripos($vipPassVal, 'no') !== 0 && stripos($vipPassVal, 'not') !== 0;
+                    if ($hasVipPass):
+                ?>
+                <!-- VIP Pass & Vehicle Authorization -->
+                <div class="section-title">
+                    <i class='bx bxs-car'></i> VIP Pass &amp; Vehicle Authorization
+                </div>
+                <div class="detail-grid" style="border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.06);">
+                    <div class="detail-row">
+                        <span class="detail-label">VIP Pass Status</span>
+                        <span class="detail-value" style="color: #10b981; font-weight: 800;">
+                            <i class='bx bxs-badge-check'></i> <?php echo htmlspecialchars(strtoupper($vipPassVal)); ?>
+                        </span>
+                    </div>
+                    <?php if (!empty($member['driving_licence_no'])): ?>
+                    <div class="detail-row">
+                        <span class="detail-label">Driving Licence No</span>
+                        <span class="detail-value" style="color: #38bdf8; font-family: monospace; font-weight: 700;">
+                            <?php echo htmlspecialchars($member['driving_licence_no']); ?>
+                        </span>
+                    </div>
+                    <?php endif; ?>
+                    <?php if (!empty($member['vehicle_no'])): ?>
+                    <div class="detail-row">
+                        <span class="detail-label">Vehicle Number</span>
+                        <span class="detail-value" style="color: #f97316; font-family: monospace; font-weight: 800;">
+                            <?php echo htmlspecialchars($member['vehicle_no']); ?>
+                        </span>
+                    </div>
+                    <?php endif; ?>
+                </div>
+                <?php endif; ?>
+
                 <!-- Organization Particulars -->
                 <div class="section-title">
                     <i class='bx bx-buildings'></i> Organization Details
@@ -540,25 +586,9 @@ if ($member && stripos($member['status'], 'Director') !== false) {
                     <i class='bx bx-id-card'></i> Official Identification Card
                 </div>
                 <div style="background: rgba(15, 23, 42, 0.6); padding: 14px; border-radius: 14px; border: 1px solid var(--border-glass); margin-bottom: 25px; text-align: center;">
-                    <img src="<?php echo htmlspecialchars($member['ic_image']); ?>" alt="Official ID Card" style="max-width: 100%; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: block; margin: 0 auto 12px; border: 1px solid rgba(249,115,22,0.3);">
-                    <a href="id_card.php?id=<?php echo $member['id']; ?>" class="btn-act btn-primary" style="display: inline-flex; font-size: 0.85rem; padding: 8px 16px;">
-                        <i class='bx bx-id-card'></i> Open in ID Card Section & Print
-                    </a>
+                    <img src="<?php echo htmlspecialchars($member['ic_image']); ?>" alt="Official ID Card" style="max-width: 100%; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: block; margin: 0 auto; border: 1px solid rgba(249,115,22,0.3);">
                 </div>
                 <?php endif; ?>
-
-                <!-- Actions -->
-                <div class="action-bar">
-                    <a href="id_card.php?id=<?php echo $member['id']; ?>" class="btn-act btn-primary">
-                        <i class='bx bx-id-card'></i> View Official ID Card
-                    </a>
-                    <button onclick="window.print()" class="btn-act btn-outline">
-                        <i class='bx bx-printer'></i> Print Profile
-                    </button>
-                    <a href="dashboard.php" class="btn-act btn-outline">
-                        <i class='bx bx-grid-alt'></i> Admin Dashboard
-                    </a>
-                </div>
 
             <?php else: ?>
                 <div style="text-align: center; padding: 40px 10px;">
@@ -567,7 +597,7 @@ if ($member && stripos($member['status'], 'Director') !== false) {
                     <p style="color: var(--text-muted); margin-bottom: 20px;">
                         The requested verification record could not be found. Please verify the Reference Number or QR Code.
                     </p>
-                    <a href="dashboard.php" class="btn-act btn-primary" style="display: inline-flex;">Back to Dashboard</a>
+                    <a href="index.php" class="btn-act btn-primary" style="display: inline-flex;">Go to Official Homepage</a>
                 </div>
             <?php endif; ?>
 
