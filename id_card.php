@@ -185,15 +185,23 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
         .canva-id-card {
             width: var(--card-w);
             height: var(--card-h);
-            background-image: url('<?php echo $frontTemplatePath . "?v=" . $templateVersion; ?>');
-            background-size: 100% 100%;
-            background-repeat: no-repeat;
-            background-position: center;
+            background-color: #ffffff;
             border-radius: 14px;
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
             position: relative;
             overflow: hidden;
             border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+        .canva-front-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            display: block;
+            z-index: 0;
+            image-rendering: -webkit-optimize-contrast;
         }
 
         /* Content layer over Front template (Matched to NIHAL.jpg sample) */
@@ -206,6 +214,7 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             border: 2px solid #000000;
             background: #ffffff;
             overflow: hidden;
+            z-index: 1;
         }
         .canva-photo-box img {
             width: 100%;
@@ -226,6 +235,7 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             line-height: 1.36;
             letter-spacing: -0.2px;
             color: #000000;
+            z-index: 1;
         }
         .canva-info-line {
             margin-bottom: 4px;
@@ -244,6 +254,7 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 1;
         }
 
         /* Back Card Address Overlay (Matched to NIHAL-1.jpg sample) */
@@ -590,6 +601,7 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             </div>
             
             <div class="canva-id-card" id="frontCanvaCard">
+                <img src="<?php echo $frontTemplatePath . '?v=' . $templateVersion; ?>" class="canva-front-bg" alt="Official Front ID Card Template">
                 <!-- Photo -->
                 <div class="canva-photo-box">
                     <?php 
@@ -851,7 +863,7 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
         }).then(canvas => {
             const link = document.createElement('a');
             link.download = filename;
-            link.href = canvas.toDataURL('image/jpeg', 0.98);
+            link.href = canvas.toDataURL('image/jpeg', 1.0);
             link.click();
         });
     }
