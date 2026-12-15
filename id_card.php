@@ -646,7 +646,29 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             <div class="canva-back-card" id="backCanvaCard" style="width: var(--card-w); height: var(--card-h); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6); position: relative; border: 1px solid rgba(0, 0, 0, 0.15); background-color: #ffffff;">
                 <img src="assets/images/canva_back_template.jpg?v=<?php echo $backTemplateVersion; ?>" style="width: 100%; height: 100%; object-fit: fill; display: block;" alt="Official Back ID Card Template">
                 <div class="back-address-overlay">
-                    Address:<?php echo nl2br(htmlspecialchars($member['address'] ?: '-')); ?>
+                    <?php
+                        $rawAddr = trim($member['address'] ?? '');
+                        if ($rawAddr === '') {
+                            $formattedAddr = '-';
+                        } elseif (strpos($rawAddr, "\n") !== false) {
+                            $formattedAddr = nl2br(htmlspecialchars($rawAddr));
+                        } else {
+                            $parts = preg_split('/,\s*/', $rawAddr);
+                            $lines = [];
+                            foreach ($parts as $idx => $part) {
+                                $part = trim($part);
+                                if ($part === '') continue;
+                                $suffix = ($idx < count($parts) - 1) ? ',' : '';
+                                if ($idx === 1 && count($lines) === 1 && mb_strlen($lines[0]) <= 12) {
+                                    $lines[0] .= ' ' . $part . $suffix;
+                                } else {
+                                    $lines[] = $part . $suffix;
+                                }
+                            }
+                            $formattedAddr = implode('<br>', array_map('htmlspecialchars', $lines));
+                        }
+                    ?>
+                    Address:<?php echo $formattedAddr; ?>
                 </div>
             </div>
 
