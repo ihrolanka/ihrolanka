@@ -218,17 +218,17 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
         .canva-info-box {
             position: absolute;
             left: 226px;
-            top: 190px;
+            top: 188px;
             right: 138px;
             font-family: 'Gilroy-Heavy', 'Gilroy-Bold', 'Plus Jakarta Sans', 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: 19.5px;
-            line-height: 1.44;
+            font-size: 18.5px;
+            line-height: 1.36;
             letter-spacing: -0.2px;
             color: #000000;
         }
         .canva-info-line {
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             word-wrap: break-word;
         }
 
@@ -606,6 +606,9 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
                     <div class="canva-info-line">Name: <?php echo htmlspecialchars($member['full_name']); ?></div>
                     <div class="canva-info-line">Desig: <?php echo htmlspecialchars($member['status']); ?></div>
                     <div class="canva-info-line">N.I.C: <?php echo htmlspecialchars($member['nic_no'] ?: '-'); ?></div>
+                    <?php if (!empty($member['dob'])): ?>
+                    <div class="canva-info-line">D.O.B: <?php echo htmlspecialchars(date('Y/m/d', strtotime($member['dob']))); ?></div>
+                    <?php endif; ?>
                     <div class="canva-info-line">Ref. No: <?php echo htmlspecialchars($member['ref_no']); ?></div>
                 </div>
 
