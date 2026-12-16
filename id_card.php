@@ -192,13 +192,6 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             overflow: hidden;
             border: 1px solid rgba(0, 0, 0, 0.15);
         }
-        .canva-card-safe {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transform: scale(0.965);
-            transform-origin: center center;
-        }
         .canva-front-bg {
             position: absolute;
             top: 0;
@@ -608,7 +601,6 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             </div>
             
             <div class="canva-id-card" id="frontCanvaCard">
-                <div class="canva-card-safe">
                 <img src="<?php echo $frontTemplatePath . '?v=' . $templateVersion; ?>" class="canva-front-bg" alt="Official Front ID Card Template">
                 <!-- Photo -->
                 <div class="canva-photo-box">
@@ -635,7 +627,6 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
                 <!-- Live QR Code -->
                 <div class="canva-qr-box">
                     <div id="qrcodeCanva" style="width: 102px; height: 102px;"></div>
-                </div>
                 </div>
             </div>
 
