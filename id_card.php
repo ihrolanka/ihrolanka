@@ -227,18 +227,18 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
         .canva-info-box {
             position: absolute;
             left: 226px;
-            top: 188px;
-            right: 138px;
+            top: 184px;
+            right: 28px;
             font-family: 'Gilroy-Heavy', 'Gilroy-Bold', 'Plus Jakarta Sans', 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: 18.5px;
-            line-height: 1.36;
+            font-size: 21.5px;
+            line-height: 1.32;
             letter-spacing: -0.2px;
             color: #000000;
             z-index: 1;
         }
         .canva-info-line {
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             word-wrap: break-word;
         }
 
