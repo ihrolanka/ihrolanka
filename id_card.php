@@ -1,4 +1,6 @@
 <?php
+require_once 'auth.php';
+check_admin_auth();
 include_once 'config/db.php';
 
 $member = null;
@@ -31,10 +33,14 @@ $hasUploadedBack = !empty($member['id_card_back']) && file_exists($member['id_ca
 $frontTemplatePath = 'assets/images/canva_front_template.jpg';
 $templateVersion = file_exists($frontTemplatePath) ? filemtime($frontTemplatePath) : time();
 
+$backTemplatePath = 'assets/images/canva_back_template.jpg';
+$backTemplateVersion = file_exists($backTemplatePath) ? filemtime($backTemplatePath) : time();
+
 // Generate full verification URL for QR code
 $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
 $host = $_SERVER['HTTP_HOST'];
-$verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'] : 1);
+$basePath = (strpos($_SERVER['REQUEST_URI'] ?? '', '/hro/') !== false) ? '/hro/' : '/';
+$verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $member['id'] : 1);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -42,10 +48,11 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IHRO Lanka Official ID Card - <?php echo $member ? htmlspecialchars($member['full_name']) : 'Template'; ?></title>
-    <!-- Google Fonts -->
+    <!-- Google Fonts & Gilroy Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Montserrat:wght@700;800;900&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
     <!-- Boxicons -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <!-- QRCode JS & html2canvas -->
@@ -53,9 +60,9 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
     <script src="assets/js/html2canvas.min.js"></script>
     <style>
         :root {
-            /* Exact Canva proportions (859 x 543) scaled cleanly to 720px width */
+            /* Exact 2031 x 1276 proportions scaled cleanly to 720px width */
             --card-w: 720px;
-            --card-h: 455px;
+            --card-h: 452px;
             --primary-orange: #f27221;
         }
         * {
@@ -178,39 +185,36 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
         .canva-id-card {
             width: var(--card-w);
             height: var(--card-h);
-            background-image: url('<?php echo $frontTemplatePath . "?v=" . $templateVersion; ?>');
-            background-size: 100% 100%;
-            background-repeat: no-repeat;
-            background-position: center;
+            background-color: #ffffff;
             border-radius: 14px;
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
             position: relative;
             overflow: hidden;
             border: 1px solid rgba(0, 0, 0, 0.15);
         }
-
-        /* Content layer over Canva template */
-        .canva-card-body {
+        .canva-front-bg {
             position: absolute;
-            left: 70px; /* Right of the orange strip */
-            top: 195px; /* Directly below the header */
-            right: 18px;
-            bottom: 14px;
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            color: #000000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            display: block;
+            z-index: 0;
+            image-rendering: -webkit-optimize-contrast;
         }
 
-        /* Member Photo Box */
+        /* Content layer over Front template (Matched to NIHAL.jpg sample) */
         .canva-photo-box {
-            width: 140px;
-            height: 180px;
+            position: absolute;
+            left: 74px;
+            top: 193px;
+            width: 142px;
+            height: 202px;
             border: 2px solid #000000;
-            background: #e2e8f0;
+            background: #ffffff;
             overflow: hidden;
-            flex-shrink: 0;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1;
         }
         .canva-photo-box img {
             width: 100%;
@@ -219,58 +223,53 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
             display: block;
         }
 
-        /* Member Info Text Box */
+        /* Member Info Text Box - Gilroy Black */
         .canva-info-box {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            font-size: 13.5px;
-            line-height: 1.38;
-            color: #000000;
-            padding-top: 2px;
-        }
-        .canva-info-row {
-            display: flex;
-            margin-bottom: 4px;
-            align-items: baseline;
-        }
-        .canva-info-label {
+            position: absolute;
+            left: 226px;
+            top: 184px;
+            right: 28px;
+            font-family: 'Gilroy-Heavy', 'Gilroy-Bold', 'Plus Jakarta Sans', 'Montserrat', sans-serif;
             font-weight: 900;
-            min-width: 92px;
+            font-size: 21.5px;
+            line-height: 1.32;
+            letter-spacing: -0.2px;
             color: #000000;
-            font-size: 13.5px;
+            z-index: 1;
         }
-        .canva-info-val {
-            font-weight: 800;
-            color: #000000;
-            flex: 1;
+        .canva-info-line {
+            margin-bottom: 3px;
+            word-wrap: break-word;
         }
 
         /* QR Code Container on right */
         .canva-qr-box {
-            width: 125px;
+            position: absolute;
+            right: 24px;
+            bottom: 52px;
+            width: 108px;
+            height: 108px;
+            background: #ffffff;
+            padding: 3px;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
-            padding-top: 10px;
+            z-index: 1;
         }
-        .canva-qr-inner {
-            background: #ffffff;
-            padding: 5px;
-            border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(0, 0, 0, 0.2);
-        }
-        .canva-qr-caption {
-            font-size: 9px;
-            font-weight: 800;
-            color: #000;
-            margin-top: 4px;
-            text-align: center;
-            letter-spacing: 0.5px;
+
+        /* Back Card Address Overlay (Matched to NIHAL-1.jpg sample) */
+        .back-address-overlay {
+            position: absolute;
+            left: 78px;
+            top: 142px;
+            width: 345px;
+            font-family: 'Gilroy-Heavy', 'Gilroy-Bold', 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 19px;
+            line-height: 1.42;
+            letter-spacing: -0.2px;
+            color: #000000;
+            word-wrap: break-word;
         }
 
         /* 2. CARD BACK SIDE */
@@ -488,6 +487,50 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
             font-size: 0.88rem;
         }
 
+        /* MOBILE APP STYLES */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px 6px;
+            }
+            .container {
+                padding: 0;
+            }
+            .top-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+                padding: 16px;
+                border-radius: 18px;
+            }
+            .toolbar-title h1 {
+                font-size: 1.15rem;
+            }
+            .toolbar-title p {
+                font-size: 0.8rem;
+            }
+            .top-toolbar .btn-group {
+                flex-direction: column;
+                width: 100%;
+                gap: 8px;
+            }
+            .top-toolbar .btn-group .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 10px;
+                font-size: 0.85rem;
+            }
+            .cards-preview-wrap {
+                gap: 25px;
+                padding: 0;
+            }
+            .card-wrapper-mobile {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 12px;
+            }
+        }
+
         /* PRINT STYLES */
         @media print {
             body {
@@ -528,6 +571,9 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
             <button onclick="triggerQuickUpload()" class="btn btn-upload">
                 <i class='bx bx-cloud-upload'></i> Upload Member Card
             </button>
+            <button onclick="downloadBothCards()" class="btn btn-primary" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);">
+                <i class='bx bx-download'></i> Download Front &amp; Back (JPG)
+            </button>
             <button onclick="window.print()" class="btn btn-primary">
                 <i class='bx bx-printer'></i> Print ID Card
             </button>
@@ -536,6 +582,9 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
             </a>
             <a href="dashboard.php" class="btn btn-secondary">
                 <i class='bx bx-arrow-back'></i> Dashboard
+            </a>
+            <a href="logout.php" class="btn btn-secondary" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5;">
+                <i class='bx bx-log-out'></i> Logout
             </a>
         </div>
     </div>
@@ -546,129 +595,86 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
     <div class="cards-preview-wrap">
 
         <!-- 1. CANVA TEMPLATE FRONT ID CARD -->
-        <div>
+        <div class="card-wrapper-mobile">
             <div class="card-block-title">
                 <i class='bx bx-id-card'></i> Official Front ID Card (Canva Template)
             </div>
             
             <div class="canva-id-card" id="frontCanvaCard">
-                <div class="canva-card-body">
-                    <!-- Photo -->
-                    <div class="canva-photo-box">
-                        <?php 
-                            $photoSrc = !empty($member['photo']) && file_exists($member['photo']) ? $member['photo'] : '';
-                            if (empty($photoSrc)) {
-                                $photoSrc = 'https://ui-avatars.com/api/?name=' . urlencode($member['full_name']) . '&size=250&background=0284c7&color=fff&bold=true';
-                            }
-                        ?>
-                        <img src="<?php echo htmlspecialchars($photoSrc); ?>" alt="Photo">
-                    </div>
+                <img src="<?php echo $frontTemplatePath . '?v=' . $templateVersion; ?>" class="canva-front-bg" alt="Official Front ID Card Template">
+                <!-- Photo -->
+                <div class="canva-photo-box">
+                    <?php 
+                        $photoSrc = !empty($member['photo']) && file_exists($member['photo']) ? $member['photo'] : '';
+                        if (empty($photoSrc)) {
+                            $photoSrc = 'https://ui-avatars.com/api/?name=' . urlencode($member['full_name']) . '&size=250&background=0284c7&color=fff&bold=true';
+                        }
+                    ?>
+                    <img src="<?php echo htmlspecialchars($photoSrc); ?>" alt="Photo">
+                </div>
 
-                    <!-- Details Text -->
-                    <div class="canva-info-box">
-                        <div class="canva-info-row">
-                            <span class="canva-info-label">Name.:</span>
-                            <span class="canva-info-val"><?php echo htmlspecialchars($member['full_name']); ?></span>
-                        </div>
-                        <div class="canva-info-row">
-                            <span class="canva-info-label">Desig.:</span>
-                            <span class="canva-info-val"><?php echo htmlspecialchars($member['status']); ?></span>
-                        </div>
-                        <div class="canva-info-row">
-                            <span class="canva-info-label">NIC No.:</span>
-                            <span class="canva-info-val"><?php echo htmlspecialchars($member['nic_no'] ?: '-'); ?></span>
-                        </div>
-                        <?php if (!empty($member['dob'])): ?>
-                        <div class="canva-info-row">
-                            <span class="canva-info-label">D.O.B.:</span>
-                            <span class="canva-info-val"><?php echo htmlspecialchars($member['dob']); ?></span>
-                        </div>
-                        <?php endif; ?>
-                        <div class="canva-info-row">
-                            <span class="canva-info-label">Ref. No.:</span>
-                            <span class="canva-info-val"><?php echo htmlspecialchars($member['ref_no']); ?></span>
-                        </div>
-                        <div class="canva-info-row" style="align-items: flex-start;">
-                            <span class="canva-info-label">Address.:</span>
-                            <span class="canva-info-val"><?php echo htmlspecialchars($member['address'] ?: '-'); ?></span>
-                        </div>
-                    </div>
+                <!-- Details Text (Gilroy Black) -->
+                <div class="canva-info-box">
+                    <div class="canva-info-line">Name: <?php echo htmlspecialchars($member['full_name']); ?></div>
+                    <div class="canva-info-line">Desig: <?php echo htmlspecialchars($member['status']); ?></div>
+                    <div class="canva-info-line">N.I.C: <?php echo htmlspecialchars($member['nic_no'] ?: '-'); ?></div>
+                    <?php if (!empty($member['dob'])): ?>
+                    <div class="canva-info-line">D.O.B: <?php echo htmlspecialchars(date('Y/m/d', strtotime($member['dob']))); ?></div>
+                    <?php endif; ?>
+                    <div class="canva-info-line">Ref. No: <?php echo htmlspecialchars($member['ref_no']); ?></div>
+                </div>
 
-                    <!-- Live QR Code -->
-                    <div class="canva-qr-box">
-                        <div class="canva-qr-inner">
-                            <div id="qrcodeCanva" style="width: 105px; height: 105px;"></div>
-                        </div>
-                        <div class="canva-qr-caption">SCAN TO VERIFY</div>
-                    </div>
+                <!-- Live QR Code -->
+                <div class="canva-qr-box">
+                    <div id="qrcodeCanva" style="width: 102px; height: 102px;"></div>
                 </div>
             </div>
 
             <div style="margin-top: 12px; display: flex; gap: 10px;">
-                <button onclick="downloadCard('frontCanvaCard', 'ID_Front_<?php echo htmlspecialchars($member['ref_no']); ?>.png')" class="btn btn-secondary">
-                    <i class='bx bx-download'></i> Download Front Card (PNG)
+                <button onclick="downloadCard('frontCanvaCard', 'ID_Front_<?php echo preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL'); ?>.jpg')" class="btn btn-secondary">
+                    <i class='bx bx-download'></i> Download Front Card (JPG)
                 </button>
             </div>
         </div>
 
         <!-- 2. CANVA BACK ID CARD -->
-        <div>
+        <div class="card-wrapper-mobile">
             <div class="card-block-title">
                 <i class='bx bx-id-card'></i> Official Back ID Card
             </div>
             
-            <div class="canva-back-card" id="backCanvaCard">
-                <div class="back-strip">
-                    <div class="back-strip-text">
-                        HUMAN RIGHTS ORGANIZATION LANKA INTERNATIONAL HUMAN RIGHTS ORGANIZATION
-                    </div>
-                </div>
-
-                <div class="back-card-content">
-                    <div>
-                        <div class="back-rule-top">
-                            This card should be worn at all times when on duty. It is the property of<br>
-                            <strong>HUMAN RIGHTS ORGANIZATION LANKA</strong>
-                        </div>
-                        <div class="back-rule-withdraw">
-                            This card could be withdrawn by the management.
-                        </div>
-
-                        <div class="back-mid-row">
-                            <div class="back-dates">
-                                <div><strong>Date of Issue :</strong> <?php echo !empty($member['ic_issue_date']) ? date('d M Y', strtotime($member['ic_issue_date'])) : '30 Nov 2025'; ?></div>
-                                <div><strong>Date of Expiry :</strong> <?php echo !empty($member['ic_exp_date']) ? date('d M Y', strtotime($member['ic_exp_date'])) : '30 Nov 2026'; ?></div>
-                            </div>
-                            <div class="back-sig-col">
-                                <?php if (file_exists('assets/images/signature.png')): ?>
-                                    <img src="assets/images/signature.png" class="back-sig-img" alt="Signature">
-                                <?php endif; ?>
-                                <div class="back-sig-name">Ven. Mathurata Dhamalankara</div>
-                                <div class="back-sig-title">Chief Administration Director HROL</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="back-footer-return">
-                            If found, Please return to,<br>
-                            <span class="org-title">HUMAN RIGHTS ORGANIZATION LANKA</span><br>
-                            <strong>Head Office:</strong> No. 741/B, Lankaramaya, Sirimawo Bandaranayaka Mw., Grandpass, Colombo-14, Sri Lanka.<br>
-                            <strong>Phone :</strong> +94 712 001527 | 112 321 425 &nbsp;&nbsp; <strong>Hotline:</strong> +94 70 234 0424<br>
-                            <strong>Mail :</strong> hrolankaorganization@gmail.com
-                        </div>
-
-                        <div class="back-barcode-wrap">
-                            <div class="back-barcode-lines"></div>
-                            <span class="back-reg-text">Regd. No. G A 00263759</span>
-                        </div>
-                    </div>
+            <div class="canva-back-card" id="backCanvaCard" style="width: var(--card-w); height: var(--card-h); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6); position: relative; border: 1px solid rgba(0, 0, 0, 0.15); background-color: #ffffff;">
+                <img src="assets/images/canva_back_template.jpg?v=<?php echo $backTemplateVersion; ?>" style="width: 100%; height: 100%; object-fit: fill; display: block;" alt="Official Back ID Card Template">
+                <div class="back-address-overlay">
+                    <?php
+                        $rawAddr = trim($member['address'] ?? '');
+                        if ($rawAddr === '') {
+                            $formattedAddr = '-';
+                        } elseif (strpos($rawAddr, "\n") !== false) {
+                            $formattedAddr = nl2br(htmlspecialchars($rawAddr));
+                        } else {
+                            $parts = preg_split('/,\s*/', $rawAddr);
+                            $lines = [];
+                            foreach ($parts as $idx => $part) {
+                                $part = trim($part);
+                                if ($part === '') continue;
+                                $suffix = ($idx < count($parts) - 1) ? ',' : '';
+                                if ($idx === 1 && count($lines) === 1 && mb_strlen($lines[0]) <= 12) {
+                                    $lines[0] .= ' ' . $part . $suffix;
+                                } else {
+                                    $lines[] = $part . $suffix;
+                                }
+                            }
+                            $formattedAddr = implode('<br>', array_map('htmlspecialchars', $lines));
+                        }
+                    ?>
+                    Address:<?php echo $formattedAddr; ?>
                 </div>
             </div>
 
             <div style="margin-top: 12px; display: flex; gap: 10px;">
-                <button onclick="downloadCard('backCanvaCard', 'ID_Back_<?php echo htmlspecialchars($member['ref_no']); ?>.png')" class="btn btn-secondary">
-                    <i class='bx bx-download'></i> Download Back Card (PNG)
+                <button onclick="downloadCard('backCanvaCard', 'ID_Back_<?php echo preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL'); ?>.jpg')" class="btn btn-secondary">
+                    <i class='bx bx-download'></i> Download Back Card (JPG)
                 </button>
             </div>
         </div>
@@ -715,7 +721,7 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
                     <label><i class='bx bx-image-add'></i> 2. Back Blank Template (Optional)</label>
                     <input type="file" id="backTemplateInput" accept="image/*" class="file-custom-input">
                     <div class="template-preview-frame" style="height: 100px;">
-                        <img id="backTemplatePreview" src="assets/images/canva_back_template.jpg" onerror="this.style.display='none'; document.getElementById('backPlaceholder').style.display='block';" alt="Back Template Preview">
+                        <img id="backTemplatePreview" src="assets/images/canva_back_template.jpg?v=<?php echo $backTemplateVersion; ?>" onerror="this.style.display='none'; document.getElementById('backPlaceholder').style.display='block';" alt="Back Template Preview">
                         <span id="backPlaceholder" style="display: none; color: #64748b; font-size: 0.8rem;">No custom back template uploaded</span>
                     </div>
                 </div>
@@ -741,8 +747,8 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
         if (qrEl) {
             new QRCode(qrEl, {
                 text: verifyUrl,
-                width: 105,
-                height: 105,
+                width: 102,
+                height: 102,
                 colorDark : "#000000",
                 colorLight : "#ffffff",
                 correctLevel : QRCode.CorrectLevel.M
@@ -869,18 +875,27 @@ $verifyUrl = $protocol . $host . "/hro/verify.php?id=" . ($member ? $member['id'
         }
     });
 
-    // Download card as PNG
+    // Download card as High-Quality JPEG
     function downloadCard(elementId, filename) {
         const card = document.getElementById(elementId);
-        html2canvas(card, {
-            scale: 2,
-            useCORS: true
+        return html2canvas(card, {
+            scale: 3,
+            useCORS: true,
+            backgroundColor: '#ffffff'
         }).then(canvas => {
             const link = document.createElement('a');
             link.download = filename;
-            link.href = canvas.toDataURL('image/png');
+            link.href = canvas.toDataURL('image/jpeg', 1.0);
             link.click();
         });
+    }
+
+    async function downloadBothCards() {
+        const refSlug = "<?php echo preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL'); ?>";
+        await downloadCard('frontCanvaCard', 'ID_Front_' + refSlug + '.jpg');
+        setTimeout(() => {
+            downloadCard('backCanvaCard', 'ID_Back_' + refSlug + '.jpg');
+        }, 500);
     }
 </script>
 
