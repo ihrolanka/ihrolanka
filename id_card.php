@@ -30,10 +30,10 @@ $hasUploadedCustomCard = !empty($member['ic_image']) && file_exists($member['ic_
 $hasUploadedBack = !empty($member['id_card_back']) && file_exists($member['id_card_back']);
 
 // Template file timestamp for cache busting
-$frontTemplatePath = 'assets/images/canva_front_template.jpg';
+$frontTemplatePath = 'assets/images/front new.jpg';
 $templateVersion = file_exists($frontTemplatePath) ? filemtime($frontTemplatePath) : time();
 
-$backTemplatePath = 'assets/images/canva_back_template.jpg';
+$backTemplatePath = 'assets/images/back new.jpg';
 $backTemplateVersion = file_exists($backTemplatePath) ? filemtime($backTemplatePath) : time();
 
 // Generate full verification URL for QR code
@@ -644,7 +644,7 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             </div>
             
             <div class="canva-back-card" id="backCanvaCard" style="width: var(--card-w); height: var(--card-h); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6); position: relative; border: 1px solid rgba(0, 0, 0, 0.15); background-color: #ffffff;">
-                <img src="assets/images/canva_back_template.jpg?v=<?php echo $backTemplateVersion; ?>" style="width: 100%; height: 100%; object-fit: fill; display: block;" alt="Official Back ID Card Template">
+                <img src="<?php echo $backTemplatePath; ?>?v=<?php echo $backTemplateVersion; ?>" style="width: 100%; height: 100%; object-fit: fill; display: block;" alt="Official Back ID Card Template">
                 <div class="back-address-overlay">
                     <?php
                         $rawAddr = trim($member['address'] ?? '');
@@ -721,7 +721,7 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
                     <label><i class='bx bx-image-add'></i> 2. Back Blank Template (Optional)</label>
                     <input type="file" id="backTemplateInput" accept="image/*" class="file-custom-input">
                     <div class="template-preview-frame" style="height: 100px;">
-                        <img id="backTemplatePreview" src="assets/images/canva_back_template.jpg?v=<?php echo $backTemplateVersion; ?>" onerror="this.style.display='none'; document.getElementById('backPlaceholder').style.display='block';" alt="Back Template Preview">
+                        <img id="backTemplatePreview" src="<?php echo $backTemplatePath . '?v=' . $backTemplateVersion; ?>" onerror="this.style.display='none'; document.getElementById('backPlaceholder').style.display='block';" alt="Back Template Preview">
                         <span id="backPlaceholder" style="display: none; color: #64748b; font-size: 0.8rem;">No custom back template uploaded</span>
                     </div>
                 </div>
