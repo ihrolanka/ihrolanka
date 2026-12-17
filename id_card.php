@@ -875,7 +875,7 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
         }
     });
 
-    // Download card as High-Quality JPEG
+    // Download card as High-Quality JPEG (1026 x 655 px = 3.42" x 2.183" @ 300 PPI)
     function downloadCard(elementId, filename) {
         const card = document.getElementById(elementId);
         return html2canvas(card, {
@@ -883,9 +883,21 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             useCORS: true,
             backgroundColor: '#ffffff'
         }).then(canvas => {
+            const targetW = 1026;
+            const targetH = 655;
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = targetW;
+            outCanvas.height = targetH;
+            const ctx = outCanvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(canvas, 0, 0, targetW, targetH);
+
             const link = document.createElement('a');
             link.download = filename;
-            link.href = canvas.toDataURL('image/jpeg', 1.0);
+            link.href = outCanvas.toDataURL('image/jpeg', 1.0);
             link.click();
         });
     }
