@@ -1,10 +1,6 @@
 <?php
-session_start();
-if (!isset($_SESSION['admin_id'])) {
-    header("Location: index.php");
-    exit;
-}
-
+require_once 'auth.php';
+check_admin_auth();
 include_once 'config/db.php';
 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
