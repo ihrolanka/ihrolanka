@@ -202,6 +202,13 @@ check_admin_auth();
                         <label for="full_name">Full Name *</label>
                         <input type="text" id="full_name" name="full_name" required placeholder="e.g. W.A.P. Rathnayake">
                     </div>
+                    <div class="form-group full-width" style="background: rgba(2, 132, 199, 0.08); border: 1px solid rgba(2, 132, 199, 0.3); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                        <img id="modalPhotoPreview" src="https://ui-avatars.com/api/?name=Photo&size=100&background=1e293b&color=94a3b8" alt="Photo Preview" style="width: 56px; height: 68px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); background: #0f172a;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <label for="memberPhotoInput" style="margin-bottom: 4px; color: #38bdf8;"><i class='bx bx-camera'></i> Member Portrait Photo (For Auto ID Card)</label>
+                            <input type="file" id="memberPhotoInput" accept="image/*" style="width: 100%; padding: 6px; background: rgba(15,23,42,0.7); border: 1px solid var(--border); border-radius: 8px; color: #fff; font-size: 0.85rem;">
+                        </div>
+                    </div>
                     <div class="form-group full-width">
                         <label for="address">Address</label>
                         <textarea id="address" name="address" rows="2" placeholder="e.g. No. 121/1, Kospallavinna, Rathnapura, Sri Lanka."></textarea>

@@ -55,9 +55,10 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
     <link href="https://fonts.cdnfonts.com/css/gilroy-bold" rel="stylesheet">
     <!-- Boxicons -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <!-- QRCode JS & html2canvas -->
+    <!-- QRCode JS, html2canvas & jsPDF -->
     <script src="assets/js/qrcode.min.js"></script>
     <script src="assets/js/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         :root {
             /* Exact 2031 x 1276 proportions scaled cleanly to 720px width */
@@ -572,11 +573,14 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
                 <i class='bx bx-cloud-upload'></i> Upload Member Card
             </button>
             <button onclick="downloadBothCards()" class="btn btn-primary" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);">
-                <i class='bx bx-download'></i> Download Front &amp; Back (JPG)
+                <i class='bx bx-download'></i> Download Front &amp; Back (PDF)
             </button>
             <button onclick="window.print()" class="btn btn-primary">
                 <i class='bx bx-printer'></i> Print ID Card
             </button>
+            <a href="vip_pass.php?id=<?php echo $member['id']; ?>" class="btn btn-secondary" style="background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); color: #93c5fd;">
+                <i class='bx bx-car'></i> VIP Pass
+            </a>
             <a href="verify.php?id=<?php echo $member['id']; ?>" class="btn btn-secondary" target="_blank">
                 <i class='bx bx-check-shield'></i> Profile
             </a>
@@ -631,8 +635,8 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             </div>
 
             <div style="margin-top: 12px; display: flex; gap: 10px;">
-                <button onclick="downloadCard('frontCanvaCard', 'ID_Front_<?php echo preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL'); ?>.jpg')" class="btn btn-secondary">
-                    <i class='bx bx-download'></i> Download Front Card (JPG)
+                <button onclick="downloadCard('frontCanvaCard', 'ID_Front_<?php echo preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL'); ?>.pdf')" class="btn btn-secondary">
+                    <i class='bx bx-download'></i> Download Front Card (PDF)
                 </button>
             </div>
         </div>
@@ -673,8 +677,8 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
             </div>
 
             <div style="margin-top: 12px; display: flex; gap: 10px;">
-                <button onclick="downloadCard('backCanvaCard', 'ID_Back_<?php echo preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL'); ?>.jpg')" class="btn btn-secondary">
-                    <i class='bx bx-download'></i> Download Back Card (JPG)
+                <button onclick="downloadCard('backCanvaCard', 'ID_Back_<?php echo preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL'); ?>.pdf')" class="btn btn-secondary">
+                    <i class='bx bx-download'></i> Download Back Card (PDF)
                 </button>
             </div>
         </div>
@@ -875,39 +879,59 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
         }
     });
 
-    // Download card as High-Quality JPEG (1026 x 655 px = 3.42" x 2.183" @ 300 PPI)
-    function downloadCard(elementId, filename) {
+    // Helper to render a card element into a crisp 1026x655 JPEG data URL
+    async function renderCardDataUrl(elementId) {
         const card = document.getElementById(elementId);
-        return html2canvas(card, {
+        const canvas = await html2canvas(card, {
             scale: 3,
             useCORS: true,
             backgroundColor: '#ffffff'
-        }).then(canvas => {
-            const targetW = 1026;
-            const targetH = 655;
-            const outCanvas = document.createElement('canvas');
-            outCanvas.width = targetW;
-            outCanvas.height = targetH;
-            const ctx = outCanvas.getContext('2d');
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, targetW, targetH);
-            ctx.drawImage(canvas, 0, 0, targetW, targetH);
-
-            const link = document.createElement('a');
-            link.download = filename;
-            link.href = outCanvas.toDataURL('image/jpeg', 1.0);
-            link.click();
         });
+        const targetW = 1026;
+        const targetH = 655;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = targetW;
+        outCanvas.height = targetH;
+        const ctx = outCanvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetW, targetH);
+        ctx.drawImage(canvas, 0, 0, targetW, targetH);
+        return outCanvas.toDataURL('image/jpeg', 1.0);
     }
 
+    // Download single card as High-Quality PDF (3.42" x 2.183")
+    async function downloadCard(elementId, filename) {
+        const imgData = await renderCardDataUrl(elementId);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+            orientation: 'landscape',
+            unit: 'in',
+            format: [3.42, 2.183]
+        });
+        pdf.addImage(imgData, 'JPEG', 0, 0, 3.42, 2.183);
+        pdf.save(filename);
+    }
+
+    // Download Front & Back together as a 2-page PDF
     async function downloadBothCards() {
         const refSlug = "<?php echo preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL'); ?>";
-        await downloadCard('frontCanvaCard', 'ID_Front_' + refSlug + '.jpg');
-        setTimeout(() => {
-            downloadCard('backCanvaCard', 'ID_Back_' + refSlug + '.jpg');
-        }, 500);
+        const [frontImg, backImg] = await Promise.all([
+            renderCardDataUrl('frontCanvaCard'),
+            renderCardDataUrl('backCanvaCard')
+        ]);
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+            orientation: 'landscape',
+            unit: 'in',
+            format: [3.42, 2.183]
+        });
+        pdf.addImage(frontImg, 'JPEG', 0, 0, 3.42, 2.183);
+        pdf.addPage([3.42, 2.183], 'landscape');
+        pdf.addImage(backImg, 'JPEG', 0, 0, 3.42, 2.183);
+        pdf.save('ID_Card_' + refSlug + '.pdf');
     }
 </script>
 

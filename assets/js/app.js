@@ -238,6 +238,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Member Modal Handling
+    const memberPhotoInput = document.getElementById('memberPhotoInput');
+    const modalPhotoPreview = document.getElementById('modalPhotoPreview');
+    const defaultAvatarUrl = 'https://ui-avatars.com/api/?name=Photo&size=100&background=1e293b&color=94a3b8';
+
+    if (memberPhotoInput && modalPhotoPreview) {
+        memberPhotoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => { modalPhotoPreview.src = ev.target.result; };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+
     const openModal = (title = 'Add New Member') => {
         modalTitle.textContent = title;
         modal.classList.add('show');
@@ -247,10 +262,18 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.classList.remove('show');
         memberForm.reset();
         document.getElementById('memberId').value = '';
+        if (memberPhotoInput) memberPhotoInput.value = '';
+        if (modalPhotoPreview) modalPhotoPreview.src = defaultAvatarUrl;
     };
 
-    openAddModalBtn.addEventListener('click', () => openModal('Add New Member'));
-    openAddModalBtn2.addEventListener('click', () => openModal('Add New Member'));
+    openAddModalBtn.addEventListener('click', () => {
+        if (modalPhotoPreview) modalPhotoPreview.src = defaultAvatarUrl;
+        openModal('Add New Member');
+    });
+    openAddModalBtn2.addEventListener('click', () => {
+        if (modalPhotoPreview) modalPhotoPreview.src = defaultAvatarUrl;
+        openModal('Add New Member');
+    });
     closeBtn.addEventListener('click', closeModal);
     cancelBtn.addEventListener('click', closeModal);
     
@@ -281,13 +304,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
             
             if (result.success) {
+                const savedId = isEdit ? data.id : result.id;
+                const photoFile = memberPhotoInput ? memberPhotoInput.files[0] : null;
+                if (photoFile && savedId) {
+                    const imgForm = new FormData();
+                    imgForm.append('member_id', savedId);
+                    imgForm.append('type', 'photo');
+                    imgForm.append('image', photoFile);
+                    try {
+                        await fetch('api/upload_member_image.php', { method: 'POST', body: imgForm });
+                    } catch (imgErr) {
+                        console.error('Photo upload error:', imgErr);
+                    }
+                }
                 showToast(result.message, 'success');
                 closeModal();
                 loadMembers();
-                if (!isEdit && result.id) {
-                    // Automatically pop up the unique QR Code for the newly created member!
+                if (!isEdit && savedId) {
+                    // Automatically pop up the unique QR Code & ID Card link for the newly created member!
                     setTimeout(() => {
-                        openQrModal(result.id, data.full_name, data.status, data.ref_no);
+                        openQrModal(savedId, data.full_name, data.status, data.ref_no);
                     }, 400);
                 }
             } else {
@@ -494,6 +530,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     }
                     document.getElementById('memberId').value = member.id;
+                    if (modalPhotoPreview) {
+                        modalPhotoPreview.src = member.photo ? member.photo : `https://ui-avatars.com/api/?name=${encodeURIComponent(member.full_name)}&size=100&background=0284c7&color=fff`;
+                    }
+                    if (memberPhotoInput) memberPhotoInput.value = '';
                     openModal('Edit Member');
                 }
             }
