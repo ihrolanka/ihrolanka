@@ -1,0 +1,11 @@
+{
+  "name": "ihrolanka/ihrolanka",
+  "description": "IHROL NGO Member Registry and Digital ID Portal",
+  "require": {
+    "php": ">=8.2",
+    "ext-mysqli": "*",
+    "ext-pdo_mysql": "*",
+    "ext-gd": "*",
+    "ext-mbstring": "*"
+  }
+}

@@ -933,6 +933,14 @@ $verifyUrl = $protocol . $host . $basePath . "verify.php?id=" . ($member ? $memb
         pdf.addImage(backImg, 'JPEG', 0, 0, 3.42, 2.183);
         pdf.save('ID_Card_' + refSlug + '.pdf');
     }
+
+    async function downloadBothCards() {
+        const refSlug = "<?php echo preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL'); ?>";
+        await downloadCard('frontCanvaCard', 'ID_Front_' + refSlug + '.jpg');
+        setTimeout(() => {
+            downloadCard('backCanvaCard', 'ID_Back_' + refSlug + '.jpg');
+        }, 500);
+    }
 </script>
 
 </body>
