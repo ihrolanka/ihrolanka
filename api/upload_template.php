@@ -47,6 +47,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // 3. Handle VIP Front Template
+    if (isset($_FILES['vip_front_template']) && $_FILES['vip_front_template']['error'] === UPLOAD_ERR_OK) {
+        $tmp = $_FILES['vip_front_template']['tmp_name'];
+        $ext = strtolower(pathinfo($_FILES['vip_front_template']['name'], PATHINFO_EXTENSION));
+        $allowed = ['jpg', 'jpeg', 'png', 'webp'];
+
+        if (in_array($ext, $allowed)) {
+            $destination = $targetDir . 'vip_front_template.jpg';
+            if (move_uploaded_file($tmp, $destination)) {
+                $uploaded[] = 'VIP Front Template';
+            } else {
+                $errors[] = 'Failed to save VIP front template.';
+            }
+        } else {
+            $errors[] = 'Invalid VIP front template file type. Allowed: JPG, PNG, WEBP.';
+        }
+    }
+
+    // 4. Handle VIP Back Template
+    if (isset($_FILES['vip_back_template']) && $_FILES['vip_back_template']['error'] === UPLOAD_ERR_OK) {
+        $tmp = $_FILES['vip_back_template']['tmp_name'];
+        $ext = strtolower(pathinfo($_FILES['vip_back_template']['name'], PATHINFO_EXTENSION));
+        $allowed = ['jpg', 'jpeg', 'png', 'webp'];
+
+        if (in_array($ext, $allowed)) {
+            $destination = $targetDir . 'vip_back_template.jpg';
+            if (move_uploaded_file($tmp, $destination)) {
+                $uploaded[] = 'VIP Back Template';
+            } else {
+                $errors[] = 'Failed to save VIP back template.';
+            }
+        } else {
+            $errors[] = 'Invalid VIP back template file type. Allowed: JPG, PNG, WEBP.';
+        }
+    }
+
     if (!empty($uploaded)) {
         echo json_encode([
             "success" => true,

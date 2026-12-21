@@ -33,6 +33,13 @@ if (empty($photoSrc)) {
     $photoSrc = 'https://ui-avatars.com/api/?name=' . urlencode($member['full_name']) . '&size=250&background=0284c7&color=fff&bold=true';
 }
 $refSlug = preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL');
+$vipFrontTemplate = 'assets/images/vip_front_template.jpg';
+$hasVipFrontTemplate = file_exists($vipFrontTemplate);
+$vipFrontVer = $hasVipFrontTemplate ? filemtime($vipFrontTemplate) : 0;
+
+$vipBackTemplate = 'assets/images/vip_back_template.jpg';
+$hasVipBackTemplate = file_exists($vipBackTemplate);
+$vipBackVer = $hasVipBackTemplate ? filemtime($vipBackTemplate) : 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -325,6 +332,14 @@ $refSlug = preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL');
             <p><?php echo htmlspecialchars($member['full_name']); ?> • Ref: <?php echo htmlspecialchars($member['ref_no'] ?: '-'); ?></p>
         </div>
         <div class="toolbar-actions">
+            <button onclick="document.getElementById('vipFrontTplInput').click()" class="btn btn-secondary" style="background: rgba(242, 114, 33, 0.2); border: 1px solid rgba(242, 114, 33, 0.45); color: #fdba74;">
+                <i class='bx bx-upload'></i> Upload Front Template
+            </button>
+            <button onclick="document.getElementById('vipBackTplInput').click()" class="btn btn-secondary" style="background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.45); color: #d8b4fe;">
+                <i class='bx bx-upload'></i> Upload Back Template
+            </button>
+            <input type="file" id="vipFrontTplInput" accept="image/*" style="display:none" onchange="uploadVipTemplate('vip_front_template', this)">
+            <input type="file" id="vipBackTplInput" accept="image/*" style="display:none" onchange="uploadVipTemplate('vip_back_template', this)">
             <button onclick="downloadBothVipPdf()" class="btn btn-primary">
                 <i class='bx bx-download'></i> Download Front &amp; Back (PDF)
             </button>
@@ -360,6 +375,10 @@ $refSlug = preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL');
                 </button>
             </div>
             <div class="vip-front-card" id="vipFrontCard">
+                <?php if ($hasVipFrontTemplate): ?>
+                    <img src="<?php echo $vipFrontTemplate . '?v=' . $vipFrontVer; ?>" alt="VIP Front Template" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;">
+                    <div class="vip-front-body" style="position:relative; z-index:1; justify-content:flex-end; padding-left:74px;">
+                <?php else: ?>
                 <div class="vip-strip-orange">
                     <span class="strip-text-vertical">HUMAN RIGHTS ORGANIZATION LANKA</span>
                 </div>
@@ -375,6 +394,7 @@ $refSlug = preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL');
                         <div class="vip-motto">“Respect Rights Womb To Tomb”</div>
                         <div class="vip-disclaimer">This Car Pass Could Be Withdrawen By The Management</div>
                     </div>
+                <?php endif; ?>
 
                     <div class="vip-front-details-row">
                         <div class="vip-photo-box">
@@ -407,7 +427,10 @@ $refSlug = preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL');
                     <i class='bx bx-download'></i> Download Back (PDF)
                 </button>
             </div>
-            <div class="vip-back-card" id="vipBackCard">
+            <div class="vip-back-card" id="vipBackCard" <?php if ($hasVipBackTemplate) echo 'style="border:none; padding:0; overflow:hidden;"'; ?>>
+                <?php if ($hasVipBackTemplate): ?>
+                    <img src="<?php echo $vipBackTemplate . '?v=' . $vipBackVer; ?>" alt="VIP Back Template" style="width:100%; height:100%; object-fit:cover;">
+                <?php else: ?>
                 <div class="vip-back-top-title">INTERNATIONAL HUMAN RIGHTS<br>ORGANIZATION</div>
                 <div class="vip-badge">VIP PASS</div>
                 <div class="vip-regd">Regd. No. G A 00263759</div>
@@ -418,6 +441,7 @@ $refSlug = preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL');
                     <div class="vip-motto" style="font-size: 14px;">“Respect Rights Womb To Tomb”</div>
                 </div>
                 <div class="vip-hotline">HOTLINE : 0702340424</div>
+                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -471,6 +495,23 @@ $refSlug = preg_replace('/[^A-Za-z0-9_-]/', '_', $member['ref_no'] ?? 'HROL');
             pdf.addPage([9.0, 3.8], 'landscape');
             pdf.addImage(backImg, 'JPEG', 0, 0, 9.0, 3.8);
             pdf.save('VIP_Pass_<?php echo $refSlug; ?>.pdf');
+        }
+
+        async function uploadVipTemplate(fieldName, inputEl) {
+            if (!inputEl.files || !inputEl.files[0]) return;
+            const fd = new FormData();
+            fd.append(fieldName, inputEl.files[0]);
+            try {
+                const res = await fetch('api/upload_template.php', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert(data.message || 'Failed to upload template');
+                }
+            } catch (err) {
+                alert('Error uploading template');
+            }
         }
     </script>
 </body>
