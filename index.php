@@ -796,6 +796,137 @@ if ($conn) {
                 align-items: flex-start;
                 gap: 16px;
             }
+            .events-grid, .patrons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Religious Patrons & Interfaith Banner */
+        .patrons-section {
+            padding: 70px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .patrons-banner {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(2, 132, 199, 0.12));
+            border: 1px solid rgba(249, 115, 22, 0.25);
+            border-radius: 24px;
+            padding: 40px 36px;
+            text-align: center;
+            margin-bottom: 35px;
+            backdrop-filter: blur(12px);
+        }
+        .patrons-banner h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.65rem;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+        .patrons-banner p {
+            color: var(--text-muted);
+            max-width: 820px;
+            margin: 0 auto;
+            line-height: 1.75;
+            font-size: 0.96rem;
+        }
+        .patrons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .leader-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        .leader-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(249, 115, 22, 0.45);
+        }
+        .leader-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: rgba(249, 115, 22, 0.15);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+        }
+        .leader-card h4 {
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+        .leader-card span {
+            display: block;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Events & Initiatives */
+        .events-section {
+            padding: 70px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+        .event-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+        .event-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(2, 132, 199, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+        .event-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.78rem;
+        }
+        .event-tag {
+            background: rgba(2, 132, 199, 0.18);
+            color: #38bdf8;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        .event-date {
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .event-card h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+        .event-card p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.65;
         }
     </style>
 </head>
@@ -828,6 +959,7 @@ if ($conn) {
             <li><a href="#home"><i class='bx bx-home'></i> Home</a></li>
             <li><a href="#verifySection"><i class='bx bx-check-shield'></i> Verify Member</a></li>
             <li><a href="#pillars"><i class='bx bx-compass'></i> Mission</a></li>
+            <li><a href="#events"><i class='bx bx-calendar-event'></i> Events</a></li>
             <li><a href="#about"><i class='bx bx-info-circle'></i> About</a></li>
             <li><a href="#contact"><i class='bx bx-envelope'></i> Contact</a></li>
         </ul>
@@ -964,13 +1096,126 @@ if ($conn) {
     </section>
     -->
 
-    <!-- 8. About & Leadership -->
+    <!-- 7. Religious Patrons & Leadership -->
+    <section class="patrons-section" id="patrons">
+        <div class="patrons-banner">
+            <span class="section-badge" style="margin-bottom: 12px; display: inline-block;">INTERFAITH HARMONY & GUIDANCE</span>
+            <h3>Welcome, Esteemed Religious Patrons</h3>
+            <p>
+                At Human Rights Organization Lanka, we deeply value the moral guidance and compassion of religious leaders in fostering peace and justice. Your unwavering commitment to upholding human dignity inspires our mission to protect the rights and freedoms of every individual, regardless of faith or background. Together, we strive to build a harmonious society grounded in mutual respect, love, and understanding.
+            </p>
+        </div>
+
+        <div class="patrons-grid">
+            <div class="leader-card">
+                <div class="leader-icon"><i class='bx bx-crown'></i></div>
+                <h4>Dr. M.N.M Azeem</h4>
+                <span>Chairman • HROL</span>
+            </div>
+            <div class="leader-card">
+                <div class="leader-icon"><i class='bx bx-user-pin'></i></div>
+                <h4>Most Rev. Mathurata Dhammalankara Thero</h4>
+                <span>Chief Administration Director</span>
+            </div>
+            <div class="leader-card">
+                <div class="leader-icon"><i class='bx bx-shield-alt-2'></i></div>
+                <h4>Honorable Sardar Ali</h4>
+                <span>Director • Interfaith & Reconciliation</span>
+            </div>
+            <div class="leader-card">
+                <div class="leader-icon"><i class='bx bx-sun'></i></div>
+                <h4>R. Rajkumar Gurukkal</h4>
+                <span>Hindu Priest & Regional Administrator</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Recent Events & Community Initiatives -->
+    <section class="events-section" id="events">
+        <div class="section-header">
+            <span class="section-badge">NEWS & INITIATIVES</span>
+            <h2 class="section-title">Events & Community Outreach</h2>
+            <p class="section-subtitle">
+                Highlights from our national conferences, humanitarian programs, and interfaith reconciliation initiatives across Sri Lanka.
+            </p>
+        </div>
+
+        <div class="events-grid">
+            <div class="event-card">
+                <div>
+                    <div class="event-meta">
+                        <span class="event-tag">Conference</span>
+                        <span class="event-date"><i class='bx bx-calendar'></i> 2025</span>
+                    </div>
+                    <h4>Human Rights Conference & Excellence Award Ceremony 2025</h4>
+                    <p>Bringing together human rights defenders, religious leaders, and international delegates to honor excellence in civil advocacy and humanitarian service.</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div>
+                    <div class="event-meta">
+                        <span class="event-tag">Interfaith</span>
+                        <span class="event-date"><i class='bx bx-calendar'></i> Sep 6, 2025</span>
+                    </div>
+                    <h4>Prophet Mohamed (SallAllahu Alaihi Wasallam) Birthday Celebration</h4>
+                    <p>In collaboration with the Dr. Niyas Moulavi Foundation, HROL hosted a special gathering honoring the message of mercy, justice, and human dignity.</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div>
+                    <div class="event-meta">
+                        <span class="event-tag">Anniversary</span>
+                        <span class="event-date"><i class='bx bx-calendar'></i> Annual</span>
+                    </div>
+                    <h4>International Human Rights Day & 17th Anniversary of HROL</h4>
+                    <p>Commemorating our 17th anniversary with blessings from religious leaders and international delegates, reaffirming our motto: "Respect Rights Womb to Tomb."</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div>
+                    <div class="event-meta">
+                        <span class="event-tag">Global Initiative</span>
+                        <span class="event-date"><i class='bx bx-calendar'></i> Jun 25, 2024</span>
+                    </div>
+                    <h4>International Departed Souls Day Grand Launching</h4>
+                    <p>Dedicated to protecting human rights from the womb to the tomb and reserving a day of remembrance and dignity for all departed souls.</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div>
+                    <div class="event-meta">
+                        <span class="event-tag">Welfare</span>
+                        <span class="event-date"><i class='bx bx-calendar'></i> 2024</span>
+                    </div>
+                    <h4>Back to School Program & Jaffna Christmas Outreach</h4>
+                    <p>Supporting low-income children with school supplies alongside the Young Women's Muslim Association, and spreading joy during Christmas celebrations in Jaffna.</p>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div>
+                    <div class="event-meta">
+                        <span class="event-tag">Reconciliation</span>
+                        <span class="event-date"><i class='bx bx-calendar'></i> 2024</span>
+                    </div>
+                    <h4>Religious Reconciliation & Sacred Worship Programs</h4>
+                    <p>Facilitating religious reconciliation with Sri Lankaramaya Temple & Pancham Dham Organization, and hosting Indian delegates at Sri Dalada Palace, Sri Ponnambala Vaneswarar Temple, and Bhadra Kali Amman Temple.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. About & Leadership -->
     <section class="about-section" id="about">
         <div class="section-header">
-            <span class="section-badge">ORGANIZATION BACKGROUND</span>
+            <span class="section-badge">WHO WE ARE</span>
             <h2 class="section-title">About IHROL Lanka</h2>
             <p class="section-subtitle">
-                A non-governmental, non-profit organization registered under Regd. No. G A 00263759, dedicated to defending fundamental rights.
+                Human Rights Organization Lanka (HROL) is dedicated to promoting and protecting human rights in Sri Lanka—ensuring justice, dignity, and equality for all, advocating for vulnerable communities, providing legal support, and raising awareness.
             </p>
         </div>
 
