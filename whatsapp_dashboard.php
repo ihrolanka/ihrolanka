@@ -66,7 +66,7 @@ check_admin_auth();
                 </div>
                 <div style="display:flex; align-items:center; gap:10px;">
                     <span id="connBadge" class="wa-badge disconnected"><i class='bx bx-wifi-off'></i> Checking...</span>
-                    <input type="text" id="apiBaseUrl" class="wa-input" value="http://localhost:3000" style="width:210px; margin:0;" title="WhatsApp API Server URL">
+                    <input type="text" id="apiBaseUrl" class="wa-input" value="https://whatsapp-production-9ab0259c.up.railway.app" style="width:210px; margin:0;" title="WhatsApp API Server URL">
                     <button class="wa-btn wa-btn-ghost" onclick="refreshAll()"><i class='bx bx-refresh'></i></button>
                 </div>
             </header>
