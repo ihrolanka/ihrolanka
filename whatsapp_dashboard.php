@@ -106,7 +106,10 @@ check_admin_auth();
                 <div class="wa-grid">
                     <div class="wa-card">
                         <h3><i class='bx bx-list-ul'></i> 1. Create Broadcast List</h3>
-                        <label class="wa-label">List Name (e.g. Monthly Batch 1 - 250)</label>
+                        <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+                            <button class="wa-btn wa-btn-ghost" onclick="extractWhatsAppContacts()"><i class='bx bx-download'></i> Pull Contacts from WhatsApp</button>
+                        </div>
+                        <label class="wa-label">List Name (e.g. VIP Group, Religious Patrons, Directors, Meeting Members)</label>
                         <input type="text" id="listName" class="wa-input" placeholder="IHRO Members Batch 1">
                         <label class="wa-label">Phone Numbers (one per line or comma-separated)</label>
                         <textarea id="listContacts" class="wa-textarea" placeholder="94771234567&#10;94712345678"></textarea>
@@ -256,6 +259,23 @@ check_admin_auth();
                 body: JSON.stringify({ session: SESSION_ID })
             });
             loadQR(); checkStatus();
+        }
+
+        async function extractWhatsAppContacts() {
+            try {
+                const res = await fetch(`${api()}/api/live/chats?session=${SESSION_ID}`);
+                const data = await res.json();
+                const chats = Array.isArray(data) ? data : (data.chats || []);
+                const nums = chats
+                    .map(c => (c.id || c.jid || '').split('@')[0].replace(/\D/g, ''))
+                    .filter(n => n.length >= 9 && n.length <= 15);
+                const unique = [...new Set(nums)];
+                if (!unique.length) return alert('No contacts found yet.');
+                document.getElementById('listContacts').value = unique.join('\n');
+                alert(`Extracted ${unique.length} WhatsApp contacts!`);
+            } catch (e) {
+                alert('Failed to pull contacts from WhatsApp server.');
+            }
         }
 
         async function loadBroadcastLists() {
