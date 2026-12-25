@@ -112,6 +112,12 @@ check_admin_auth();
                     </a>
                 </li>
                 <li>
+                    <a href="whatsapp_dashboard.php">
+                        <i class='bx bxl-whatsapp' style="color: #25D366;"></i>
+                        <span class="links_name">WhatsApp SaaS</span>
+                    </a>
+                </li>
+                <li>
                     <a href="id_card.php" target="_blank">
                         <i class='bx bx-id-card'></i>
                         <span class="links_name">ID Generator</span>
