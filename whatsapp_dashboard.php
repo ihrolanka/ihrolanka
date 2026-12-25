@@ -208,7 +208,7 @@ check_admin_auth();
         async function checkStatus() {
             const badge = document.getElementById('connBadge');
             try {
-                const res = await fetch(`${api()}/status?sessionId=${SESSION_ID}`);
+                const res = await fetch(`${api()}/status?session=${SESSION_ID}`);
                 const data = await res.json();
                 if (data.connected || data.status === 'connected') {
                     badge.className = 'wa-badge connected';
@@ -226,7 +226,7 @@ check_admin_auth();
         async function loadQR() {
             const box = document.getElementById('qrContainer');
             try {
-                const res = await fetch(`${api()}/qr?sessionId=${SESSION_ID}`);
+                const res = await fetch(`${api()}/qr?session=${SESSION_ID}`);
                 const data = await res.json();
                 if (data.qr) {
                     box.innerHTML = `<img src="${data.qr}" alt="WhatsApp QR">`;
@@ -243,7 +243,7 @@ check_admin_auth();
             if (!phone) return alert('Enter phone number');
             const res = await fetch(`${api()}/api/pair-code`, {
                 method: 'POST', headers: {'Content-Type':'application/json'},
-                body: JSON.stringify({ phone, sessionId: SESSION_ID })
+                body: JSON.stringify({ phone, session: SESSION_ID })
             });
             const data = await res.json();
             document.getElementById('pairResult').innerText = data.code ? `Pairing Code: ${data.code}` : (data.error || JSON.stringify(data));
@@ -253,7 +253,7 @@ check_admin_auth();
             if (!confirm('Reset WhatsApp session? You will need to scan QR again.')) return;
             await fetch(`${api()}/api/reset-session`, {
                 method: 'POST', headers: {'Content-Type':'application/json'},
-                body: JSON.stringify({ sessionId: SESSION_ID })
+                body: JSON.stringify({ session: SESSION_ID })
             });
             loadQR(); checkStatus();
         }
