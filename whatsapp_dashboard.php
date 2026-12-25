@@ -210,7 +210,7 @@ check_admin_auth();
             try {
                 const res = await fetch(`${api()}/status?session=${SESSION_ID}`);
                 const data = await res.json();
-                if (data.connected || data.status === 'connected') {
+                if (data.connected || (data.status && data.status.toUpperCase() === 'CONNECTED')) {
                     badge.className = 'wa-badge connected';
                     badge.innerHTML = `<i class='bx bx-check-circle'></i> Connected ${data.user?.id ? '('+data.user.id.split(':')[0]+')' : ''}`;
                 } else {
@@ -325,6 +325,7 @@ check_admin_auth();
 
         async function bulkAction(action) {
             const body = action === 'start' ? {
+                session: SESSION_ID,
                 dailyLimit: Number(document.getElementById('batchLimit').value),
                 delaySeconds: Number(document.getElementById('batchDelay').value),
                 listId: document.getElementById('campListId').value,
@@ -374,7 +375,7 @@ check_admin_auth();
             const message = document.getElementById('quickMsg').value.trim();
             const res = await fetch(`${api()}/send-message`, {
                 method: 'POST', headers: {'Content-Type':'application/json'},
-                body: JSON.stringify({ phone, message })
+                body: JSON.stringify({ phone, message, session: SESSION_ID })
             });
             const d = await res.json();
             document.getElementById('quickResult').innerText = d.success ? '✅ Message sent!' : ('❌ ' + (d.error || 'Failed'));
