@@ -937,7 +937,7 @@ if ($conn) {
         <div class="top-bar-left">
             <span><i class='bx bxs-check-shield' style="color: #10b981;"></i> Regd. No: <strong class="reg-badge">G A 00263759</strong></span>
             <span><i class='bx bx-phone'></i> Hotline: <a href="tel:+94702340424">+94 70 234 0424</a></span>
-            <span><i class='bx bx-envelope'></i> <a href="mailto:hrolankaorganization@gmail.com">hrolankaorganization@gmail.com</a></span>
+            <span><i class='bx bx-envelope'></i> <a href="mailto:ihrolanka@gmail.com">ihrolanka@gmail.com</a></span>
         </div>
         <div class="top-bar-right">
             <span>Official NGO Portal • Sri Lanka</span>
@@ -1291,7 +1291,7 @@ if ($conn) {
                     <div class="contact-icon"><i class='bx bx-envelope'></i></div>
                     <div class="contact-text">
                         <h5>Official Email</h5>
-                        <p><a href="mailto:hrolankaorganization@gmail.com">hrolankaorganization@gmail.com</a></p>
+                        <p><a href="mailto:ihrolanka@gmail.com">ihrolanka@gmail.com</a></p>
                     </div>
                 </div>
             </div>

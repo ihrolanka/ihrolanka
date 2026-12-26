@@ -559,7 +559,7 @@ if ($member && stripos($member['status'], 'Director') !== false) {
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Email</span>
-                        <span class="detail-value">hrolankaorganization@gmail.com</span>
+                        <span class="detail-value">ihrolanka@gmail.com</span>
                     </div>
                 </div>
 

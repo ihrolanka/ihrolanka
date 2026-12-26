@@ -4,7 +4,7 @@
 > **Registration Number:** G A 00263759  
 > **Motto:** *"Respect Rights Womb To Tomb"*  
 > **Head Office:** No. 741/B, Lankaramaya, Sirimawo Bandaranayaka Mawatha, Grandpass, Colombo 14, Sri Lanka.  
-> **Hotline:** +94 70 234 0424 | **Email:** hrolankaorganization@gmail.com
+> **Hotline:** +94 70 234 0424 | **Email:** ihrolanka@gmail.com
 
 ---
 
